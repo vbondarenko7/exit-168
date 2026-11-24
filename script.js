@@ -331,7 +331,7 @@ if (scenes.length) {
 
 // ---- date request ----
 // With the booking service (form data-api, the Cloudflare Worker in календарь/) the form shows live
-// free days and holds the dates for 24 hours. The request itself the guest sends from their own WhatsApp:
+// free days and records the request; it takes no dates — only the deposit does (V, 2026-11-24). The request itself the guest sends from their own WhatsApp:
 // in the US a call from an unknown number reads as spam, so we answer in their chat (Roman via V, 2026-11-09).
 const WA = '19169075365';
 const form = document.querySelector('#request-form');
@@ -345,7 +345,7 @@ let viaSms = false;
 const qrLib = asset('assets/qrcode.js'); // here, while document.currentScript is still this script
 const dateInput = form.elements.date;
 // The live site is https. A local copy (http, on this Mac or a phone on its Wi-Fi) talks to the test service
-// (launch.json «booking-local»), so trying the form never holds real dates.
+// (launch.json «booking-local»), so trying the form never sends a real request.
 const API = location.protocol === 'https:' ? form.dataset.api : `http://${location.hostname}:8787`;
 const now = new Date();
 dateInput.min = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -369,7 +369,7 @@ const cal = document.querySelector('#calendar');
 const calGrid = cal.querySelector('.cal-grid');
 const calStatus = document.querySelector('#cal-status');
 const locale = t('en-US', 'ru-RU');
-let busy = null; // { 'YYYY-MM-DD': 'hold' | 'busy' } once the service has answered
+let busy = null; // { 'YYYY-MM-DD': 'busy' } once the service has answered
 let loading = false; // the calendar is on the page, its days closed until the service answers
 let longWeekends = [], minNights = 2; // New Year and Independence Day and their shortest stay, sent by the service with the busy days
 let today = dateInput.min;
@@ -378,9 +378,11 @@ const utc = iso => new Date(`${iso}T00:00:00Z`);
 const addDays = (iso, n) => new Date(utc(iso).getTime() + n * 864e5).toISOString().slice(0, 10);
 const lastDay = () => addDays(today, 365);
 const nice = iso => utc(iso).toLocaleDateString(locale, { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' });
-// A day visit takes its date; N nights take the arrival date and the N dates after it.
+// A day visit takes its date; N nights touch the arrival date and the N dates after it.
 const stayDays = () => dateInput.value ? Array.from({ length: nights() + 1 }, (_, i) => addDays(dateInput.value, i)) : [];
-const clashes = () => busy ? stayDays().filter(d => busy[d] || d > lastDay()) : [];
+// The departure day is not taken: check-out by 10:00, the next guests come from 12:00 (V, 2026-11-24).
+const takenDays = () => stayDays().slice(0, Math.max(nights(), 1));
+const clashes = () => busy ? stayDays().filter(d => (busy[d] && takenDays().includes(d)) || d > lastDay()) : [];
 const tooShort = () => nights() < minNights && stayDays().some(d => longWeekends.some(([a, b]) => d >= a && d <= b));
 
 function renderCalendar() {
@@ -401,9 +403,10 @@ function renderCalendar() {
   for (let day = 1; day <= count; day++) {
     const iso = `${month}-${String(day).padStart(2, '0')}`;
     const state = busy[iso];
-    const off = loading || iso < today || iso > lastDay() || !!state;
+    // a taken day can still be the day you leave
+    const off = loading || iso < today || iso > lastDay() || (!!state && !(leaving && iso > dateInput.value));
     const cls = ['cal-day', state, range.includes(iso) && (short || bad.includes(iso) ? 'clash' : 'range')].filter(Boolean).join(' ');
-    const note = state === 'hold' ? t(", on hold", ', держим') : state ? t(", booked", ', занято') : '';
+    const note = state ? t(", booked", ', занято') : '';
     cells.push(`<button type="button" class="${cls}" data-day="${iso}" aria-pressed="${iso === dateInput.value}" aria-label="${nice(iso)}${note}"${off ? ' disabled' : ''}>${day}</button>`);
   }
   calGrid.innerHTML = cells.join('');
@@ -478,7 +481,7 @@ form.addEventListener('input', () => {
 });
 
 // The guest's first message in WhatsApp. Their name and number come with it, so the form asks for neither.
-// The QR code leaves the notes out: a long text makes it too dense to scan, and the notes reach us with the hold.
+// The QR code leaves the notes out: a long text makes it too dense to scan, and the notes reach us with the request record.
 function requestText(withNotes = true) {
   const days = stayDays().map(nice);
   const notes = withNotes && form.elements.notes.value.trim();
@@ -492,13 +495,13 @@ function requestText(withNotes = true) {
   ].filter(Boolean).join('\n');
 }
 
-const sentText = until => [
+const sentText = () => [
   viaSms ? t("Your request is written out in a text to 916-907-5365. It isn't sent yet, so hit Send there.",
     'Заявка уже написана в сообщении на номер 916-907-5365. Нажмите там «Отправить»: без этого она до нас не дойдёт.')
   : t("Your request is written out in WhatsApp to 916-907-5365. It isn't sent yet, so hit Send there.",
     'Заявка уже написана в WhatsApp, на номер 916-907-5365. Нажмите там «Отправить»: без этого она до нас не дойдёт.'),
-  until && t(`We're holding your dates until ${until} and will reply in that chat.`, `Даты держим до ${until}, ответим в этом же чате.`),
-].filter(Boolean).join(' ');
+  t("We'll reply in that chat. The dates are yours once the deposit arrives.", 'Ответим в этом же чате. Даты ваши, когда придёт залог.'),
+].join(' ');
 
 function showResult(title, text, withLinks) {
   document.querySelector('#result-title').textContent = title;
@@ -533,9 +536,9 @@ document.querySelectorAll('a[href^="tel:"], a[href^="https://wa.me/"], a[href^="
   if (window.fbq) fbq('track', 'Contact');
 }));
 
-// Holds the dates while the guest sends the message. If the service fails, WhatsApp does the job alone.
+// Records the request with the booking service while the guest sends the message. If the service fails, WhatsApp does the job alone.
 // keepalive and a plain-text body (no CORS preflight): on a phone the page goes to the background as WhatsApp opens.
-async function holdDates() {
+async function recordRequest() {
   const fields = Object.fromEntries(new FormData(form));
   let res;
   try {
@@ -551,12 +554,6 @@ async function holdDates() {
     showResult(t("Someone just booked those dates", 'Эти даты только что заняли'), t("The calendar is updated. Pick other dates, or tell us in the chat which ones work for you.", 'Календарь обновлён. Выберите другие даты и напишите нам в чате, какие.'), false);
     return;
   }
-  if (!res.ok || !data.ok) return;
-  stayDays().forEach(d => { busy[d] = 'hold'; });
-  const until = new Date(data.holdUntil).toLocaleString(locale, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
-  document.querySelector('#result-text').textContent = sentText(until);
-  dateInput.value = '';
-  renderCalendar();
 }
 
 // What can still stop a request: no arrival date, dates taken, a holiday stay too short (V, 2026-11-09).
@@ -579,7 +576,7 @@ form.addEventListener('submit', e => {
   document.querySelector('#sms-link').href = sms;
   setQr(false);
   showResult(viaSms ? t("Now hit Send in Messages", 'Осталось нажать «Отправить» в сообщении') : t("Now hit Send in WhatsApp", 'Осталось нажать «Отправить» в WhatsApp'), sentText(), true);
-  if (busy) holdDates();
+  if (busy) recordRequest();
   // Inside the tap itself: browsers block a new window once the tap has passed. On a computer wa.me opens
   // the WhatsApp app or WhatsApp Web (V, 2026-11-09).
   if (viaSms) {
@@ -621,7 +618,7 @@ qrButton.addEventListener('click', () => {
   }, () => {});
 });
 
-// The text as it was sent: the hold clears the date once it succeeds, so it can't be written out again later.
+// The text as it was sent, for the copy button.
 let sentRequest = '';
 const copyButton = document.querySelector('#request-copy');
 const copyLabel = copyButton.textContent;
