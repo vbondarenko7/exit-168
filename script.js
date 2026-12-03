@@ -331,7 +331,7 @@ if (scenes.length) {
 
 // ---- date request ----
 // With the booking service (form data-api, the Cloudflare Worker in календарь/) the form shows live
-// free days and records the request; it takes no dates — only the deposit does (V, 2026-11-24). The request itself the guest sends from their own WhatsApp:
+// free days and records the request; it takes no dates — only the booking payment does (V, 2026-11-24). The request itself the guest sends from their own WhatsApp:
 // in the US a call from an unknown number reads as spam, so we answer in their chat (Roman via V, 2026-11-09).
 const WA = '19169075365';
 const form = document.querySelector('#request-form');
@@ -362,7 +362,10 @@ const stayPrice = () => form.elements.stay.value === 'overnight' ? 1000 * nights
 const usd = n => '$' + String(n).replace(/\B(?=(\d{3})+$)/g, t(',', ' '));
 // Cleaning is $250 once per booking, whatever its length (Roman via V, 2026-11-10). V shows rent and cleaning side by
 // side and no total, knowing California's honest-pricing law asks for the total (DECISIONS, 10.11).
-const CLEANING = 250, DEPOSIT = 250; // the security deposit: one amount for any booking, shown next to the rent and the cleaning fee (V, 2026-11-27)
+const CLEANING = 250;
+// The booking payment («бронь») takes the dates and counts toward the rent: $250 for a day, $500 overnight (Andrey via V,
+// 2026-12-03). The security deposit is a separate sum paid before check-in; its amount isn't on the site.
+const hold = () => form.elements.stay.value === 'overnight' ? 500 : 250;
 
 // ---- calendar ----
 const cal = document.querySelector('#calendar');
@@ -470,6 +473,7 @@ form.addEventListener('input', () => {
   cal.querySelector('.cal-label').textContent = overnight ? t("Check-in and check-out", 'Приезд и отъезд') : t("Pick a date", 'Дата приезда');
   document.querySelector('#nights-field').hidden = !overnight || !cal.hidden; // with the calendar, the stay is picked in it
   document.querySelector('#rate-rent').textContent = usd(stayPrice());
+  document.querySelector('#rate-hold').textContent = usd(hold());
   document.querySelector('#rent-row').hidden = bigGroup();
   document.querySelector('#rate-big').hidden = !bigGroup();
   // three nights or more: a bonus — your own vehicles, hunting and walks across the 168 acres, which stay shared with us
@@ -491,7 +495,7 @@ function requestText(withNotes = true) {
     `${t("Group", 'Гостей')}: ${guestsGiven() ? guestCount() : t("up to 10", 'до 10')}`,
     !bigGroup() && `${t("Rental", 'Аренда')}: ${usd(stayPrice())}`,
     `${t("Cleaning fee", 'Уборка')}: ${usd(CLEANING)}`,
-    `Security deposit: ${usd(DEPOSIT)}`,
+    `${t("Booking payment", 'Бронь')}: ${usd(hold())}`,
     notes && `${t("Notes", 'Комментарий')}: ${notes}`,
   ].filter(Boolean).join('\n');
 }
@@ -501,7 +505,7 @@ const sentText = () => [
     'Заявка уже написана в сообщении на номер 916-907-5365. Нажмите там «Отправить»: без этого она до нас не дойдёт.')
   : t("Your request is written out in WhatsApp to 916-907-5365. It isn't sent yet, so hit Send there.",
     'Заявка уже написана в WhatsApp, на номер 916-907-5365. Нажмите там «Отправить»: без этого она до нас не дойдёт.'),
-  t("We'll reply in that chat. The dates are yours once the security deposit arrives.", 'Ответим в этом же чате. Даты ваши, когда придёт security deposit.'),
+  t("We'll reply in that chat. The dates are yours once the booking payment arrives.", 'Ответим в этом же чате. Даты ваши, когда придёт бронь.'),
 ].join(' ');
 
 function showResult(title, text, withLinks) {
