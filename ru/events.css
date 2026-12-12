@@ -1,0 +1,56 @@
+/* the bath-day pages (Крещение, мужской и женский день): the main site's world (style.css), and only what they add */
+
+/* these pages belong to the bath, so «Баня» is lit in the switch, but stays a link back to the main page */
+.site-switch a[aria-current]{background:var(--ivory);color:var(--night)}
+@media(max-width:1420px){.site-switch a[aria-current]{background:transparent;color:var(--ivory);text-decoration:underline;text-underline-offset:6px}}
+
+/* the hero copy on the left, for pictures whose subject stands on the right */
+@media not all and (max-width:600px) and (orientation:portrait){
+  .hero-left .hero::after{background:linear-gradient(270deg,rgba(8,27,24,.04) 0%,rgba(8,27,24,.1) 30%,rgba(8,27,24,.5) 44%,rgba(8,27,24,.88) 56%,rgba(8,27,24,.93) 100%)}
+  .hero-left .hero-content{padding:128px 52% 80px 6.5vw}
+}
+.event .hero h1{max-width:15ch}
+.event .hero h1 span+span{max-width:26ch}
+.hero-when{font-family:Forum,Georgia,serif;font-size:30px;line-height:1.15;color:var(--ivory);margin-bottom:14px}
+
+/* the video sits under the plain statement, as on the main page */
+.deal-video figcaption{text-align:center}
+
+/* the date card: the one place on the page that says when, how much, and how to sign up */
+.date-card{margin:0 auto;padding:56px 56px 52px;width:720px;max-width:calc(100% - 48px);background:var(--card);border:1px solid #384a49;text-align:center}
+.date-card h2{font-size:40px;line-height:1.1}
+.date-card .date-big{font-family:Forum,Georgia,serif;font-size:54px;line-height:1.05;color:var(--ivory);margin-top:8px}
+.date-card dl{display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:28px;margin:28px auto 0;max-width:420px;text-align:left}
+.date-card dt,.date-card dd{padding:12px 0;border-top:1px solid #364947;margin:0}
+.date-card dt{color:#b6c0bd;font-size:15px}
+.date-card dd{color:#f4f6ea;font-size:15px;font-weight:500;text-align:right}
+.date-card p{max-width:46ch;margin:24px auto 0;font-size:17px;line-height:1.7;color:var(--soft)}
+.date-card .actions{justify-content:center;margin-top:36px}
+.date-card .phone-line{margin-top:20px;font-size:13px;color:var(--muted)}
+.date-card .phone-line a{color:var(--ivory)}
+#date{padding:var(--section-top) 0 0}
+.date-card+.date-card{margin-top:var(--gutter)}
+
+/* the other bath days and the whole place, in one hairline row at the end */
+.other-days{max-width:1240px;margin:0 auto;padding:var(--section-top) 24px var(--section-top)}
+.other-days h2{text-align:center;margin-bottom:48px}
+.other-days ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter)}
+.other-days a{display:flex;flex-direction:column;gap:10px;height:100%;padding:28px 28px 30px;border:1px solid var(--line);color:var(--ivory);transition:background-color .2s,border-color .2s}
+.other-days a:hover{background:var(--panel);border-color:#384a49}
+.other-days b{font:400 26px/1.15 Forum,Georgia,serif}
+.other-days span{font-size:15px;line-height:1.6;color:var(--soft)}
+
+@media(max-width:900px){
+  .other-days ul{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .hero-when{font-size:24px;margin-bottom:10px}
+  .date-card{padding:40px 22px 36px;max-width:calc(100% - 24px)}
+  .date-card h2{font-size:30px;line-height:1.15}
+  .date-card .date-big{font-size:40px}
+  .date-card p{font-size:16px}
+  .date-card .actions{display:grid;justify-content:stretch;gap:10px}
+  .other-days{padding:var(--section-top) 12px}
+  .other-days h2{margin-bottom:32px}
+  .other-days a{padding:22px 20px 24px}
+}
