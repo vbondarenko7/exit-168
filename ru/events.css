@@ -27,6 +27,16 @@
 .date-card p{max-width:46ch;margin:24px auto 0;font-size:17px;line-height:1.7;color:var(--soft)}
 .date-card .actions{justify-content:center;margin-top:36px}
 .date-card .phone-line{margin-top:20px;font-size:13px;color:var(--muted)}
+
+/* under the date card: the bath's Telegram chat, for news of the next bath days (V, 13.12); quieter than the card,
+   the button wears Telegram's blue (a shade deeper than #2AABEE, so white 11px capitals keep 4.5:1) */
+.tg-chat{display:flex;align-items:center;gap:20px;margin:14px auto 0;padding:22px 26px;width:720px;max-width:calc(100% - 48px);border:1px solid #384a49}
+.tg-chat svg{width:40px;height:40px;flex:none;fill:#2a9ee8}
+.tg-chat p{flex:1;margin:0;font-size:15px;line-height:1.55;color:var(--soft)}
+.tg-chat b{display:block;margin-bottom:2px;font-family:Forum,Georgia,serif;font-size:22px;font-weight:400;color:var(--ivory)}
+.tg-chat .button{flex:none;padding:15px 22px;font-size:11px}
+.telegram{background-color:#1d76b6;color:#fff;background-image:linear-gradient(#2a8fd6,#1d76b6 55%,#165f9a)}
+.telegram:hover{background-image:linear-gradient(#3a9de0,#1d76b6 55%,#165f9a)}
 .date-card .phone-line a{color:var(--ivory)}
 #date{padding:var(--section-top) 0 0}
 .date-card+.date-card{margin-top:var(--gutter)}
@@ -46,6 +56,9 @@
 @media(max-width:600px){
   .hero-when{font-size:24px;margin-bottom:10px}
   .date-card{padding:40px 22px 36px;max-width:calc(100% - 24px)}
+  .tg-chat{flex-wrap:wrap;padding:20px 18px;max-width:calc(100% - 24px)}
+  .tg-chat p{flex-basis:calc(100% - 60px)}
+  .tg-chat .button{width:100%}
   .date-card h2{font-size:30px;line-height:1.15}
   .date-card .date-big{font-size:40px}
   .date-card p{font-size:16px}
