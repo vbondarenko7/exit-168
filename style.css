@@ -67,6 +67,19 @@ h3{font-size:var(--title);line-height:1.4}
 .lang>*{display:grid;place-items:center;min-width:44px;min-height:44px;padding-left:.18em}
 .lang span{color:var(--ivory);text-decoration:underline;text-underline-offset:6px}
 .lang a{color:var(--soft)}
+/* Russian pages: the bath and the weddings are two parts of one site (V, 12 December 2026); the part on show is filled ivory */
+.site-switch{display:flex;flex:none;margin-left:28px;border:1px solid #efe7d240;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+.site-switch>*{display:grid;place-items:center;min-height:40px;padding:0 16px 0 calc(16px + .18em)}
+.site-switch span{background:var(--ivory);color:var(--night)}
+.site-switch a{color:var(--soft)}
+/* below 1420px the bar has no room for it beside the menu: it becomes a row of its own under the bar,
+   the part on show underlined like RU/EN; on phones the two halves share the width */
+@media(max-width:1420px){
+  .site-switch{position:absolute;left:0;right:0;top:100%;justify-content:center;margin:0;border:0;border-bottom:1px solid #efe7d22b;background:#0f2321e6}
+  .site-switch>*{min-height:44px;min-width:180px}
+  .site-switch span{background:transparent;color:var(--ivory);text-decoration:underline;text-underline-offset:6px}
+}
+@media(max-width:600px){.site-switch>*{flex:1;min-width:0}}
 
 /* ---------- hero (V's concept) ---------- */
 .hero{position:relative;min-height:max(748px,100svh);display:grid;overflow:hidden}
