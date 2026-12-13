@@ -180,7 +180,7 @@ fbq('track', 'PageView');
     </dl>
     <p>Следующий мужской день ещё не&nbsp;назначен. Прошлые были по&nbsp;воскресеньям. Напишите в&nbsp;WhatsApp, сколько вас будет,&nbsp;— сообщим дату и&nbsp;подскажем, как оплатить: место держим за&nbsp;теми, кто заплатил заранее.</p>
     <div class="actions">
-      <a class="button primary" href="https://wa.me/19169075365?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%BC%D1%83%D0%B6%D1%81%D0%BA%D0%BE%D0%B9%20%D0%B1%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%B1%D0%BB%D0%B8%D0%B6%D0%B0%D0%B9%D1%88%D1%83%D1%8E%20%D0%B4%D0%B0%D1%82%D1%83.%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%BD%D0%B0%D1%81%20%D0%B1%D1%83%D0%B4%D0%B5%D1%82%3A%20" target="_blank" rel="noopener">Записаться в&nbsp;WhatsApp</a>
+      <a class="button primary" data-signal="muzhskoy-den" href="https://wa.me/19169075365?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%BC%D1%83%D0%B6%D1%81%D0%BA%D0%BE%D0%B9%20%D0%B1%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%B1%D0%BB%D0%B8%D0%B6%D0%B0%D0%B9%D1%88%D1%83%D1%8E%20%D0%B4%D0%B0%D1%82%D1%83.%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%BD%D0%B0%D1%81%20%D0%B1%D1%83%D0%B4%D0%B5%D1%82%3A%20" target="_blank" rel="noopener">Записаться в&nbsp;WhatsApp</a>
       <a class="button black" href="tel:+19169075365">Позвонить</a>
     </div>
     <p class="phone-line">Телефон и&nbsp;WhatsApp: <a class="nowrap" href="tel:+19169075365">916-907-5365</a>, можно по-русски.</p>
@@ -255,6 +255,11 @@ menu.addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false)
 document.querySelectorAll('a[href^="tel:"], a[href^="https://wa.me/"]').forEach(a => a.addEventListener('click', () => {
   if (window.gtag) gtag('event', a.protocol === 'tel:' ? 'phone_click' : 'whatsapp_click', { page: 'muzhskoy_day' });
   if (window.fbq) fbq('track', 'Contact');
+}));
+// the sign-up button also tells the bookings group that someone went to WhatsApp from this page (V 13.12);
+// keepalive lets the link open at once, and ?notrack (counters off) keeps our own taps out
+document.querySelectorAll('a[data-signal]').forEach(a => a.addEventListener('click', () => {
+  if (counters) fetch('https://exit168-booking.exit168.workers.dev/site-tap', { method: 'POST', mode: 'no-cors', keepalive: true, body: a.dataset.signal }).catch(() => {});
 }));
 
 // the bar shows once the first screen is gone, and hides while a date card is on screen
