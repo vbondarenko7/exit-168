@@ -12,6 +12,8 @@
 .event .hero h1{max-width:15ch}
 .event .hero h1 span+span{max-width:26ch}
 .hero-when{font-family:Forum,Georgia,serif;font-size:30px;line-height:1.15;color:var(--ivory);margin-bottom:14px}
+/* a bath day with no date yet (body.no-date): no sign-up, no phone or WhatsApp about it, just the words that there is none (V 16.12) */
+.no-date .if-date,body:not(.no-date) .if-no-date{display:none!important}
 
 /* the video sits under the plain statement, as on the main page */
 .deal-video figcaption{text-align:center}

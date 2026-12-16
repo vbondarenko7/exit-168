@@ -72,7 +72,8 @@ fbq('track', 'PageView');
 }
 </script>
 </head>
-<body class="event">
+<body class="no-date event">
+<!-- no-date: the next day has no date yet — no sign-up at all: every .if-date (sign-up buttons, phone, WhatsApp, the bar on phones) is hidden, .if-no-date says there is no sign-up (V 16.12). Date set: remove no-date, write the date in .hero-when and .date-big -->
 <a class="skip" href="#how">К&nbsp;содержанию</a>
 
 <header class="navigation">
@@ -83,15 +84,15 @@ fbq('track', 'PageView');
     <a href="#date">Дата и&nbsp;цена</a>
     <a href="#faq">Вопросы</a>
   </nav>
-  <a class="nav-phone" href="tel:+19169075365" aria-label="Позвонить: 916-907-5365"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"/></svg><span>916-907-5365</span></a>
-  <a class="nav-action" href="#date">Записаться</a>
+  <a class="nav-phone if-date" href="tel:+19169075365" aria-label="Позвонить: 916-907-5365"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"/></svg><span>916-907-5365</span></a>
+  <a class="nav-action if-date" href="#date">Записаться</a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню"><span></span><span></span></button>
   <nav id="mobile-nav" class="mobile-nav" aria-label="Мобильное меню" hidden>
     <a href="#how">Как проходит день</a>
     <a href="#date">Дата и&nbsp;цена</a>
     <a href="#faq">Вопросы</a>
-    <a href="#date">Записаться</a>
-    <a href="tel:+19169075365">Позвонить: 916-907-5365</a>
+    <a class="if-date" href="#date">Записаться</a>
+    <a class="if-date" href="tel:+19169075365">Позвонить: 916-907-5365</a>
   </nav>
 </header>
 
@@ -103,10 +104,11 @@ fbq('track', 'PageView');
     <img class="hero-image" src="../../assets/img/winter-river-1500.webp" srcset="../../assets/img/winter-river-800.webp 800w, ../../assets/img/winter-river-1500.webp 1500w" sizes="100vw" width="1500" height="844" alt="Горная река зимой: тёмная вода между снежными подушками на камнях, вокруг сосны" fetchpriority="high">
   </picture>
   <div class="hero-content">
+    <p class="hero-when">Дата ещё не&nbsp;назначена</p>
     <h1><span>Женский банный день</span> <span>Баня на&nbsp;дровах у&nbsp;горной реки, только для женщин.</span></h1>
     <p class="hero-where">Калифорния, Сьерра-Невада. <span class="nowrap">Полтора часа от&nbsp;Сакраменто.</span></p>
     <p class="hero-sub">$50 с&nbsp;человека за&nbsp;весь день. Или соберите подруг и&nbsp;снимите баню целиком.</p>
-    <div class="actions">
+    <div class="actions if-date">
       <a class="button primary" href="#date">Записаться</a>
     </div>
   </div>
@@ -178,12 +180,13 @@ fbq('track', 'PageView');
       <dt>Цена</dt><dd>$50 с&nbsp;человека</dd>
       <dt>Кто</dt><dd>только женщины</dd>
     </dl>
-    <p>Следующий женский день ещё не&nbsp;назначен. Напишите в&nbsp;WhatsApp, сколько вас будет,&nbsp;— сообщим дату и&nbsp;подскажем, как оплатить: место держим за&nbsp;теми, кто заплатил заранее.</p>
-    <div class="actions">
+    <p class="if-no-date">Следующий женский день ещё не&nbsp;назначен, записи пока нет.</p>
+    <p class="if-date">Напишите в&nbsp;WhatsApp, сколько вас будет. Ответим и&nbsp;подскажем, как оплатить: место держим за&nbsp;теми, кто заплатил заранее.</p>
+    <div class="actions if-date">
       <a class="button primary" data-signal="zhenskiy-den" href="https://wa.me/19169075365?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%B6%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B1%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%B1%D0%BB%D0%B8%D0%B6%D0%B0%D0%B9%D1%88%D1%83%D1%8E%20%D0%B4%D0%B0%D1%82%D1%83.%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%BD%D0%B0%D1%81%20%D0%B1%D1%83%D0%B4%D0%B5%D1%82%3A%20" target="_blank" rel="noopener">Записаться в&nbsp;WhatsApp</a>
       <a class="button black" href="tel:+19169075365">Позвонить</a>
     </div>
-    <p class="phone-line">Телефон и&nbsp;WhatsApp: <a class="nowrap" href="tel:+19169075365">916-907-5365</a>, можно по-русски.</p>
+    <p class="phone-line if-date">Телефон и&nbsp;WhatsApp: <a class="nowrap" href="tel:+19169075365">916-907-5365</a>, можно по-русски.</p>
   </div>
   <div class="date-card" id="company">
     <h2>Или соберите подруг</h2>
@@ -249,7 +252,7 @@ fbq('track', 'PageView');
   <div class="copyright">© 2026&nbsp;Exit&nbsp;168 · Все фотографии и&nbsp;видео сняты на&nbsp;Exit&nbsp;168. Посещения сайта считают Яндекс Метрика и&nbsp;Google Аналитика, а&nbsp;Google и&nbsp;Meta показывают нашу рекламу тем, кто здесь был. <a class="nowrap" href="../privacy/">Политика конфиденциальности</a></div>
 </footer>
 
-<div class="sticky-cta" id="sticky-cta" hidden>
+<div class="sticky-cta if-date" id="sticky-cta" hidden>
   <span>Женский день · $50 с&nbsp;человека</span>
   <a class="button primary" href="#date">Записаться</a>
 </div>
