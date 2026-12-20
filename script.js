@@ -582,7 +582,8 @@ function requestText(withNotes = true) {
   const notes = withNotes && form.elements.notes.value.trim();
   const comment = notes && `${t("Notes", 'Комментарий')}: ${notes}`;
   if (sledOnly()) return [
-    t("Hi, I'd like to rent snowmobiles at Exit 168, without the cabin and sauna.", 'Здравствуйте! Хочу взять снегоходы в Exit 168, без дома и бани.'),
+    sleds.value === '1' ? t("Hi, I'd like to rent a snowmobile at Exit 168, without the cabin and sauna.", 'Здравствуйте! Хочу взять снегоход в Exit 168, без дома и бани.')
+      : t("Hi, I'd like to rent snowmobiles at Exit 168, without the cabin and sauna.", 'Здравствуйте! Хочу взять снегоходы в Exit 168, без дома и бани.'),
     `${t('Snowmobiles', 'Снегоходы')} × ${sleds.value}`,
     `${stayLabel()}: ${days.length > 1 ? `${days[0]} – ${days.at(-1)}` : days[0]}`,
     `${t('Rental', 'Аренда')}: ${usd(sledPrice())}`,
