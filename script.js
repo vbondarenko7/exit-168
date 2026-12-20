@@ -21,10 +21,15 @@ menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 menu.addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); menuButton.focus(); } });
 
+// ---- the video: the whole cover is the play button (V, 2026-12-20) ----
+document.querySelector('.deal-play')?.addEventListener('click', e => {
+  const video = e.currentTarget.previousElementSibling;
+  e.currentTarget.remove();
+  video.focus();
+  video.play().catch(() => {}); // the browser's own controls are there if it refuses
+});
+
 // ---- photographs ----
-// The video's poster is a picture like any other: it loads when the video comes near, not with the first screen.
-const clip = document.querySelector('video[data-poster]');
-if (clip) new IntersectionObserver(([e], io) => { if (e.isIntersecting) { clip.poster = clip.dataset.poster; io.disconnect(); } }, { rootMargin: '1500px' }).observe(clip);
 const photos = [
   ['stove', 'assets/img/stove-1600.webp', "The sauna stove", 'Дровяная печь в бане'],
   ['sauna', 'assets/img/sauna-1600.webp', "Inside the sauna, two tiers of benches", 'Полок в бане'],
@@ -349,16 +354,24 @@ const dateInput = form.elements.date;
 const API = location.protocol === 'https:' ? form.dataset.api : `http://${location.hostname}:8787`;
 const now = new Date();
 dateInput.min = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-const nights = () => form.elements.stay.value === 'overnight' ? Number(form.elements.nights.value) : 0;
-const stayLabel = () => form.elements.stay.value === 'day' ? t("Day use", 'День')
-  : nights() === 1 ? t("Overnight", 'С ночёвкой') : t(`${nights()} nights`, `${nights()} ${nights() < 5 ? 'ночи' : 'ночей'}`); // 2–7 nights
+const duration = () => Number(form.elements.nights.value);
+// Nothing is chosen beforehand: the guest answers «overnight or not» themselves, and there is no price until they do (V, 2026-12-20).
+const stayChosen = () => form.elements.stay.value !== '';
+// Snowmobiles without the cabin and sauna (V, 2026-12-20): no rent, cleaning or group size, and the cabin's booked days don't matter.
+const sledOnly = () => form.elements.stay.value === 'sled';
+const nights = () => form.elements.stay.value === 'overnight' ? duration() : 0;
+function stayLabel() {
+  const n = duration();
+  if (nights()) return n === 1 ? t('1 night', '1 ночь') : t(`${n} nights`, `${n} ${n < 5 ? 'ночи' : 'ночей'}`);
+  return n === 1 ? t('1 day', '1 день') : t(`${n} days`, `${n} ${n < 5 ? 'дня' : 'дней'}`);
+}
 // The site prices a group of up to 10 only; for more than 10 it shows no rent, «we'll work it out» (V, 2026-11-11).
 // Check-in at noon, check-out at 10 a.m., so never «24 hours» (Roman, 2026-11-10 evening).
-// The group size never stops a booking: empty counts as 10, anything else is kept within 1–15 (V, 2026-11-09).
+// An unspecified group gets the base rate. Explicit counts are shared with the per-person calculator.
 const guestsGiven = () => form.elements.guests.value !== '';
-const guestCount = () => guestsGiven() ? Math.min(15, Math.max(1, Math.round(Number(form.elements.guests.value)))) : 10;
+const guestCount = () => Number(form.elements.guests.value) || 10;
 const bigGroup = () => guestCount() > 10;
-const stayPrice = () => form.elements.stay.value === 'overnight' ? 1000 * nights() : 500;
+const stayPrice = () => form.elements.stay.value === 'overnight' ? 1000 * duration() : 500 * duration();
 const usd = n => '$' + String(n).replace(/\B(?=(\d{3})+$)/g, t(',', ' '));
 // Cleaning is $250 once per booking, whatever its length (Roman via V, 2026-11-10). V shows rent and cleaning side by
 // side and no total, knowing California's honest-pricing law asks for the total (DECISIONS, 10.11).
@@ -380,13 +393,17 @@ let month = today.slice(0, 7);
 const utc = iso => new Date(`${iso}T00:00:00Z`);
 const addDays = (iso, n) => new Date(utc(iso).getTime() + n * 864e5).toISOString().slice(0, 10);
 const lastDay = () => addDays(today, 365);
+const shortDate = iso => utc(iso).toLocaleDateString(locale, { timeZone: 'UTC', month: 'short', day: 'numeric' });
 const nice = iso => utc(iso).toLocaleDateString(locale, { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' });
-// A day visit takes its date; N nights touch the arrival date and the N dates after it.
-const stayDays = () => dateInput.value ? Array.from({ length: nights() + 1 }, (_, i) => addDays(dateInput.value, i)) : [];
-// The departure day is not taken: check-out by 10:00, the next guests come from 12:00 (V, 2026-11-24).
-const takenDays = () => stayDays().slice(0, Math.max(nights(), 1));
-const clashes = () => busy ? stayDays().filter(d => (busy[d] && takenDays().includes(d)) || d > lastDay()) : [];
-const tooShort = () => nights() < minNights && stayDays().some(d => longWeekends.some(([a, b]) => d >= a && d <= b));
+// Every highlighted date is rented. Only an overnight stay touches the following morning.
+const takenDays = () => dateInput.value ? Array.from({ length: duration() }, (_, i) => addDays(dateInput.value, i)) : [];
+const departure = () => addDays(dateInput.value, duration());
+const stayDays = () => dateInput.value && nights() ? [...takenDays(), departure()] : takenDays();
+const clashes = () => busy && !sledOnly() ? takenDays().filter(d => busy[d] || d > lastDay()) : [];
+const tooShort = () => stayChosen() && !sledOnly() && nights() < minNights && stayDays().some(d => longWeekends.some(([a, b]) => d >= a && d <= b));
+
+const quote = document.querySelector('#quote');
+const complete = () => stayChosen() && !loading && !!dateInput.value && dateInput.validity.valid && !clashes().length && !tooShort();
 
 function renderCalendar() {
   const [y, m] = month.split('-').map(Number);
@@ -396,47 +413,63 @@ function renderCalendar() {
   cal.querySelector('.cal-title').textContent = `${first.toLocaleDateString(locale, { timeZone: 'UTC', month: 'long' })} ${y}`;
   cal.querySelector('.cal-prev').disabled = month <= today.slice(0, 7);
   cal.querySelector('.cal-next').disabled = month >= lastDay().slice(0, 7);
-  const range = stayDays(), bad = clashes(), short = tooShort();
+  const days = takenDays(), bad = clashes(), short = tooShort();
   const cells = [];
   for (let i = 0; i < 7; i++) {
     const d = new Date(Date.UTC(2026, 1, 1 + i + (ru ? 1 : 0))); // 1 Feb 2026 is a Sunday
     cells.push(`<span class="cal-dow" aria-hidden="true">${d.toLocaleDateString(locale, { timeZone: 'UTC', weekday: ru ? 'short' : 'narrow' })}</span>`);
   }
-  for (let i = 0; i < lead; i++) cells.push('<span></span>');
-  for (let day = 1; day <= count; day++) {
+  const skip = month === today.slice(0, 7) ? Math.floor((lead + Number(today.slice(-2)) - 1) / 7) * 7 : 0;
+  for (let i = skip; i < lead; i++) cells.push('<span></span>');
+  for (let day = Math.max(1, 1 + skip - lead); day <= count; day++) {
     const iso = `${month}-${String(day).padStart(2, '0')}`;
-    const state = busy[iso];
-    // a taken day can still be the day you leave
-    const off = loading || iso < today || iso > lastDay() || (!!state && !(leaving && iso > dateInput.value));
-    const cls = ['cal-day', state, range.includes(iso) && (short || bad.includes(iso) ? 'clash' : 'range')].filter(Boolean).join(' ');
-    const note = state ? t(", booked", ', занято') : '';
-    cells.push(`<button type="button" class="${cls}" data-day="${iso}" aria-pressed="${iso === dateInput.value}" aria-label="${nice(iso)}${note}"${off ? ' disabled' : ''}>${day}</button>`);
+    const state = !sledOnly() && busy[iso];
+    const off = loading || iso < today || iso > lastDay() || !!state;
+    const cls = ['cal-day', state, days.includes(iso) && (short || bad.includes(iso)) && 'clash'].filter(Boolean).join(' ');
+    const note = state ? t(', booked', ', занято') : '';
+    cells.push(`<button type="button" class="${cls}" data-day="${iso}" aria-pressed="${days.includes(iso) && !off}" aria-label="${nice(iso)}${note}"${off ? ' disabled' : ''}>${day}</button>`);
   }
+  const focused = document.activeElement?.dataset.day;
   calGrid.innerHTML = cells.join('');
-  const days = stayDays();
-  calStatus.textContent = loading ? t("Checking open dates…", 'Смотрим, какие даты свободны…')
+  if (focused) calGrid.querySelector(`[data-day="${focused}"]`)?.focus({ preventScroll: true });
+  cal.querySelector('.cal-clear').hidden = !days.length;
+  cal.querySelector('.cal-legend .busy').hidden = sledOnly();
+  calStatus.textContent = loading ? t('Checking open dates…', 'Смотрим, какие даты свободны…')
     : !days.length ? ''
-    : leaving ? t(`Check-in ${nice(days[0])}. Now tap your check-out day, up to 7 nights later.`, `Приезд ${nice(days[0])} — теперь выберите день отъезда, до 7 ночей.`)
-    : bad.length ? t(`${nice(bad[0])} is already taken. Pick another check-in day or fewer nights.`, `${nice(bad[0])} занято. Выберите другой день приезда или меньше ночей.`)
-    : short ? t(`These are holiday dates, with a ${minNights}-night minimum stay.`, `Это праздничные дни: бронь от ${minNights} ночей.`)
-    : days.length === 1 ? nice(days[0]) : `${nice(days[0])} – ${nice(days.at(-1))}`;
+    : bad.length ? t(`${nice(bad[0])} is unavailable. Choose other dates.`, `${nice(bad[0])} занято. Выберите другие даты.`)
+    : !stayChosen() ? t('One more choice: what are you booking?', 'Осталось выбрать, что бронируете')
+    : sledOnly() ? t(`${stayLabel()} · Snowmobiles only`, `${stayLabel()} · Только снегоходы, без дома и\u00a0бани`)
+    : short ? t(`Holidays require at least ${minNights} nights.`, `В праздники можно приехать минимум на ${minNights} ночи.`)
+    : nights() ? t(`${stayLabel()} · Check out ${nice(departure())} by 10 a.m.`, `${stayLabel()} · Выезд ${shortDate(departure())} до 10:00`)
+    : t(`${stayLabel()} · Noon to 9 p.m.`, `${stayLabel()} · С 12:00 до 21:00`);
 }
 
-// «С ночёвкой»: the first tap is the arrival day, the next later tap the day you leave (V, 2026-11-09: the
-// «how many» list under the calendar went unseen and then confused: it shows only when the calendar does not).
-let leaving = false;
+const span = (from, to) => (utc(to) - utc(from)) / 864e5 + 1;
+function setStay(from = '', to = from) {
+  dateInput.value = from;
+  form.elements.nights.value = from ? span(from, to) : 1;
+  updateRequest();
+}
+cal.querySelector('.cal-clear').addEventListener('click', () => {
+  setStay();
+  calGrid.querySelector('button:enabled')?.focus({ preventScroll: true });
+});
+
+// A tap lights a date, a second tap on it puts it out (V, 2026-12-20). A stay is days in a row: a date further off
+// takes the days between with it, and putting out a date in the middle leaves the days before it.
 calGrid.addEventListener('click', e => {
   const b = e.target.closest('[data-day]');
   if (!b || b.disabled) return;
-  const n = dateInput.value ? Math.round((utc(b.dataset.day) - utc(dateInput.value)) / 864e5) : 0;
-  if (leaving && n >= 1 && n <= form.elements.nights.options.length) {
-    form.elements.nights.value = n;
-    leaving = false;
-  } else {
-    dateInput.value = b.dataset.day;
-    leaving = form.elements.stay.value === 'overnight';
-  }
-  form.dispatchEvent(new Event('input'));
+  const day = b.dataset.day, days = takenDays(), at = days.indexOf(day);
+  if (at === 0) return setStay(days[1], days.at(-1));
+  if (at > 0) return setStay(days[0], days[at - 1]);
+  formStep('form_date');
+  const from = days[0] < day ? days[0] : day;
+  const to = days.at(-1) > day ? days.at(-1) : day;
+  // More than a week, or a booked day between: these dates can't be one stay, so it starts again from this one.
+  const apart = span(from, to) > form.elements.nights.options.length || !sledOnly() && Object.keys(busy).some(d => d >= from && d <= to);
+  if (apart) setStay(day); else setStay(from, to);
+  if (!stayChosen()) document.querySelector('#stay-choice').scrollIntoView({ block: 'nearest' }); // moves only if it is off the screen
 });
 cal.querySelector('.cal-prev').addEventListener('click', () => { month = addDays(`${month}-01`, -1).slice(0, 7); renderCalendar(); });
 cal.querySelector('.cal-next').addEventListener('click', () => { month = addDays(`${month}-28`, 7).slice(0, 7); renderCalendar(); });
@@ -449,54 +482,126 @@ async function loadBusy() {
   // The calendar counts days by California; a visitor a timezone ahead had today's date offered in the calendar but
   // refused by the hidden field, and the button then did nothing.
   dateInput.min = today;
-  if (month < today.slice(0, 7)) month = today.slice(0, 7);
+  month = today.slice(0, 7);
 }
 
-if (API) {
-  // The calendar takes its place at once, so the form does not jump under the visitor when the service answers.
-  const dateField = document.querySelector('#date-field');
-  // the calendar checks the date itself on submit; the input event shows the «how many» list again without it
-  const showCalendar = on => { cal.hidden = !on; dateField.hidden = on; dateInput.required = !on; form.dispatchEvent(new Event('input')); };
-  loading = true; busy = {};
-  showCalendar(true);
-  renderCalendar();
-  loadBusy().then(() => {
-    loading = false;
-    renderCalendar();
-  }).catch(() => { loading = false; busy = null; showCalendar(false); }); // no answer: the plain date field and WhatsApp keep working
+const sleds = document.querySelector('#sled-count');
+const rideDay = document.querySelector('#ride-day');
+const addSled = document.querySelector('#add-sled');
+// With the cabin the snowmobiles go for one day of the stay; on their own, for every day chosen.
+const sledPrice = () => (sleds.value === '3' ? 1350 : 500 * Number(sleds.value)) * (sledOnly() ? duration() : 1);
+function sledRequest() {
+  if (!sledPrice()) return '';
+  const day = shortDate(rideDay.value);
+  return t(`Snowmobiles × ${sleds.value} on ${day} · ${usd(sledPrice())}. Please confirm availability.`,
+    `Снегоходы × ${sleds.value} на ${day} · ${usd(sledPrice())}. Подтвердите, пожалуйста, наличие.`);
 }
+function updateSleds() {
+  const days = takenDays();
+  const selected = rideDay.value;
+  rideDay.replaceChildren(...days.map(day => new Option(nice(day), day)));
+  if (days.includes(selected)) rideDay.value = selected;
+  rideDay.closest('label').hidden = !sledPrice() || sledOnly() || days.length < 2;
+  document.querySelector('#sled-label').textContent = sledOnly() ? t(`Snowmobiles × ${sleds.value} · ${stayLabel()}`, `Снегоходы × ${sleds.value} · ${stayLabel()}`) : t('Snowmobiles for one day', 'Снегоходы на\u00a0день');
+  document.querySelector('#sled-terms').hidden = !sledPrice();
+  document.querySelector('#sled-row').hidden = !sledPrice();
+  document.querySelector('#rate-sled').textContent = usd(sledPrice());
+  document.querySelector('#sled-deposit').textContent = usd(500 * Number(sleds.value));
+  addSled.href = complete() ? '#sleds' : '#request';
+  addSled.querySelector('span').textContent = sledPrice() ? t(`Added: ${sleds.value} · Go to booking`, `Добавлено: ${sleds.value} · К\u00a0брони`) : t('Add a snowmobile', 'Добавить снегоход');
+}
+addSled.addEventListener('click', () => {
+  if (!sledPrice()) sleds.value = '1';
+  updateRequest();
+});
 
-form.addEventListener('input', () => {
+// The − and + pairs: the group (rates card and form, one number) and the snowmobiles.
+const stepped = {
+  guests: { field: form.elements.guests, min: 1, max: 15, count: guestCount },
+  sleds: { field: sleds, get min() { return sledOnly() ? 1 : 0; }, max: 3, count: () => Number(sleds.value) },
+};
+const steppers = [...document.querySelectorAll('.offer-step')];
+function drawSteppers() {
+  for (const step of steppers) {
+    const { min, max, count } = stepped[step.dataset.for];
+    const untouched = step.dataset.for === 'guests' && !guestsGiven() && form.contains(step);
+    step.querySelector('output').textContent = untouched ? t('up to 10', 'до 10') : count();
+    step.querySelector('[data-step="-1"]').disabled = count() <= min;
+    step.querySelector('[data-step="1"]').disabled = count() >= max;
+  }
+}
+steppers.forEach(step => step.addEventListener('click', e => {
+  const b = e.target.closest('[data-step]');
+  if (!b) return;
+  const { field, count } = stepped[step.dataset.for];
+  field.value = count() + Number(b.dataset.step);
+  field.dispatchEvent(new Event('input', { bubbles: true }));
+  if (step.dataset.for === 'guests') formStep('form_guests');
+}));
+
+let lentSled = false; // «snowmobiles only» puts in the first one itself; it goes away again if the guest changes their mind
+function updateRequest() {
   result.hidden = true;
+  if (sledOnly() && sleds.value === '0') { sleds.value = '1'; lentSled = true; }
+  if (sleds.value !== '1') lentSled = false;
+  if (lentSled && !sledOnly()) { sleds.value = '0'; lentSled = false; }
+  drawSteppers();
   const overnight = form.elements.stay.value === 'overnight';
-  if (!overnight) leaving = false;
-  cal.querySelector('.cal-label').textContent = overnight ? t("Check-in and check-out", 'Приезд и отъезд') : t("Pick a date", 'Дата приезда');
-  document.querySelector('#nights-field').hidden = !overnight || !cal.hidden; // with the calendar, the stay is picked in it
+  document.querySelector('#nights-field').hidden = !cal.hidden;
+  document.querySelector('#nights-field span').textContent = overnight ? t('Nights', 'Сколько ночей') : t('Days', 'Сколько дней');
+  updateSleds();
   document.querySelector('#rate-rent').textContent = usd(stayPrice());
   document.querySelector('#rate-hold').textContent = usd(hold());
-  document.querySelector('#rent-row').hidden = bigGroup();
-  document.querySelector('#rate-big').hidden = !bigGroup();
+  document.querySelector('#rent-row').hidden = bigGroup() || sledOnly();
+  document.querySelector('#rate-big').hidden = !bigGroup() || sledOnly();
+  for (const id of ['#group-row', '#cleaning-row', '#hold-note']) document.querySelector(id).hidden = sledOnly();
   // three nights or more: a bonus — your own vehicles, hunting and walks across the 168 acres, which stay shared with us
   // (Roman and V, 2026-11-10; «бонус», «мы тоже имели доступ» — V, 2026-11-12)
   document.querySelector('#rate-bonus').hidden = nights() < 3;
-  // the stay wraps as a whole, so a phone never leaves «nights» alone on the second line
-  document.querySelector('#stay-duration').textContent = `${t("up to 10", 'до 10')}, ${stayLabel().toLowerCase().replaceAll(' ', '\u00a0')}`;
+  document.querySelector('#stay-duration').textContent = stayLabel();
   if (busy) renderCalendar();
+  quote.hidden = !complete();
+  form.querySelector('.ask').hidden = !quote.hidden;
+  form.querySelectorAll('.rate-options label:not(:last-child) small').forEach(el => { el.hidden = bigGroup(); });
+  if (!quote.hidden) formStep('form_dates_ready');
+  document.querySelector('#stay-choice').classList.toggle('unanswered', !!dateInput.value && !stayChosen());
+  if (busy && dateInput.value && quote.hidden && stayChosen()) formStep(tooShort() ? 'form_holiday_min' : 'form_busy');
+}
+
+form.addEventListener('input', e => {
+  result.hidden = true;
+  if (e.target.name === 'notes') return;
+  if (e.target.name === 'stay' && dateInput.value) month = dateInput.value.slice(0, 7);
+  updateRequest();
 });
 
 // The guest's first message in WhatsApp. Their name and number come with it, so the form asks for neither.
 // The QR code leaves the notes out: a long text makes it too dense to scan, and the notes reach us with the request record.
 function requestText(withNotes = true) {
-  const days = stayDays().map(nice);
+  const days = takenDays().map(nice);
   const notes = withNotes && form.elements.notes.value.trim();
+  const comment = notes && `${t("Notes", 'Комментарий')}: ${notes}`;
+  if (sledOnly()) return [
+    t("Hi, I'd like to rent snowmobiles at Exit 168, without the cabin and sauna.", 'Здравствуйте! Хочу взять снегоходы в Exit 168, без дома и бани.'),
+    `${t('Snowmobiles', 'Снегоходы')} × ${sleds.value}`,
+    `${stayLabel()}: ${days.length > 1 ? `${days[0]} – ${days.at(-1)}` : days[0]}`,
+    `${t('Rental', 'Аренда')}: ${usd(sledPrice())}`,
+    `${t('Refundable deposit', 'Возвратный депозит')}: ${usd(500 * Number(sleds.value))}`,
+    t('Please confirm availability.', 'Подтвердите, пожалуйста, наличие.'),
+    comment,
+  ].filter(Boolean).join('\n');
   return [
     t("Hi, I'd like to book Exit 168.", 'Здравствуйте! Хочу забронировать Exit 168.'),
-    `${stayLabel()}: ${days.length > 1 ? `${days[0]} – ${days.at(-1)}` : days[0]}`,
+    nights() ? t(`${stayLabel()} · Check in ${days[0]} at noon`, `${stayLabel()} · Заезд ${shortDate(dateInput.value)} в 12:00`)
+      : `${stayLabel()}: ${days.length > 1 ? `${days[0]} – ${days.at(-1)}` : days[0]}`,
+    nights() ? t(`Check out ${nice(departure())} by 10 a.m.`, `Выезд ${shortDate(departure())} до 10:00`)
+      : t('Day use only, noon to 9 p.m.', 'Без ночёвки, с 12:00 до 21:00.'),
     `${t("Group", 'Гостей')}: ${guestsGiven() ? guestCount() : t("up to 10", 'до 10')}`,
-    !bigGroup() && `${t("Rental", 'Аренда')}: ${usd(stayPrice())}`,
+    bigGroup() ? t('Please confirm the group rate.', 'Подскажите цену для нашей компании.') : `${t("Rental", 'Аренда')}: ${usd(stayPrice())}`,
     `${t("Cleaning fee", 'Уборка')}: ${usd(CLEANING)}`,
-    `${t("Booking payment", 'Бронь')}: ${usd(hold())}`,
-    notes && `${t("Notes", 'Комментарий')}: ${notes}`,
+    `${t("Booking payment (part of rental)", 'Бронь (входит в аренду)')}: ${usd(hold())}`,
+    sledRequest(),
+    comment,
   ].filter(Boolean).join('\n');
 }
 
@@ -505,7 +610,8 @@ const sentText = () => [
     'Заявка уже написана в сообщении на номер 916-907-5365. Нажмите там «Отправить»: без этого она до нас не дойдёт.')
   : t("Your request is written out in WhatsApp to 916-907-5365. It isn't sent yet, so hit Send there.",
     'Заявка уже написана в WhatsApp, на номер 916-907-5365. Нажмите там «Отправить»: без этого она до нас не дойдёт.'),
-  t("We'll reply in that chat. The dates are yours once the booking payment arrives.", 'Ответим в этом же чате. Даты ваши, когда придёт бронь.'),
+  sledOnly() ? t("We'll reply in that chat and tell you if the snowmobiles are free.", 'Ответим в этом же чате и скажем, свободны ли снегоходы.')
+  : t("We'll reply in that chat. The dates are yours once the booking payment arrives.", 'Ответим в этом же чате. Даты ваши, когда придёт бронь.'),
 ].join(' ');
 
 function showResult(title, text, withLinks) {
@@ -516,28 +622,40 @@ function showResult(title, text, withLinks) {
   result.focus();
 }
 
-// The lead Google Ads imports from Analytics as its conversion; value = the rate asked for.
+// Keep the existing Ads conversion for a handoff. Only a response with an ID proves server receipt.
 const countLead = () => {
-  if (window.gtag) gtag('event', 'generate_lead', { currency: 'USD', value: stayPrice() + CLEANING });
-  if (window.fbq) fbq('track', 'Lead', { currency: 'USD', value: stayPrice() + CLEANING });
+  const value = sledOnly() ? { currency: 'USD', value: sledPrice() } : bigGroup() ? {} : { currency: 'USD', value: stayPrice() + CLEANING };
+  if (window.gtag) gtag('event', 'generate_lead', value);
+  if (window.fbq) fbq('track', 'Lead', value);
 };
-// How far guests get in the form: each step is its own event, sent once per visit. Google's form_start fires on
-// any first touch (even «День» to see the price), so it says nothing about who typed a name or a phone.
 const stepsSent = new Set();
-const formStep = name => {
-  if (!name || stepsSent.has(name) || !window.gtag) return;
+function formStep(name, extra = {}) {
+  if (!name || !window.gtag || stepsSent.has(name)) return;
   stepsSent.add(name);
-  gtag('event', name);
-};
-const fieldSteps = { date: 'form_date', guests: 'form_guests' };
+  gtag('event', name, { stay_type: form.elements.stay.value, ...extra });
+}
+const fieldSteps = { date: 'form_date' };
 form.addEventListener('change', e => formStep(fieldSteps[e.target.name]));
-// The tap itself, and which field reportValidity refused in the submit handler (the form is novalidate).
-form.querySelectorAll('.submit').forEach(b => b.addEventListener('click', () => formStep('form_send_tap')));
 form.addEventListener('invalid', e => formStep(`form_invalid_${e.target.name}`), true);
-calGrid.addEventListener('click', e => { if (e.target.closest('[data-day]:not(:disabled)')) formStep('form_date'); });
-// A call or a WhatsApp chat leaves no other trace on the site: count the taps.
+document.querySelectorAll('a[href="#request"]').forEach(a => a.addEventListener('click', () => {
+  const source = a.closest('section, nav, header, #sticky-cta');
+  formStep('form_open', { entry_point: source?.id || (a.closest('.hero') ? 'hero' : 'menu') });
+}));
+if ('IntersectionObserver' in window) {
+  const views = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      formStep(entry.target === cal ? 'form_calendar_view' : 'form_quote_view');
+    }
+  }, { threshold: 0.5 });
+  views.observe(cal);
+  views.observe(quote.querySelector('.estimate'));
+}
 document.querySelectorAll('a[href^="tel:"], a[href^="https://wa.me/"], a[href^="https://t.me/"]').forEach(a => a.addEventListener('click', () => {
   if (window.gtag) gtag('event', a.protocol === 'tel:' ? 'phone_click' : a.hostname === 't.me' ? 'telegram_click' : 'whatsapp_click');
+  if (a.closest('#visit')) formStep('visit_whatsapp');
+  else if (a.hostname === 'wa.me' && a.id !== 'wa-link') formStep('question_whatsapp');
+  if (a.closest('.book-ways')) formStep('form_call');
   if (window.fbq) fbq('track', 'Contact');
 }));
 
@@ -545,37 +663,37 @@ document.querySelectorAll('a[href^="tel:"], a[href^="https://wa.me/"], a[href^="
 // keepalive and a plain-text body (no CORS preflight): on a phone the page goes to the background as WhatsApp opens.
 async function recordRequest() {
   const fields = Object.fromEntries(new FormData(form));
+  if (!nights()) fields.dayCount = duration();
+  if (sledOnly()) fields.sleds = Number(sleds.value);
+  else fields.notes = [sledRequest(), fields.notes.trim()].filter(Boolean).join('\n');
+  const channel = viaSms ? 'sms' : 'whatsapp';
   let res;
   try {
     res = await fetch(`${API}/request`, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ ...fields, guests: String(guestCount()), lang: ru ? 'ru' : 'en' }) });
   } catch {
+    formStep('form_record_error', { channel });
     return;
   }
   const data = await res.json().catch(() => ({}));
+  formStep(res.ok && data.ok && data.id ? 'form_recorded' : 'form_record_error', { channel, stay_type: fields.stay });
   // ponytail: WhatsApp is already open with these dates by now; rare enough that we sort it out in the chat.
-  if (res.status === 409) {
+  if (res.status === 409 && fields.date === dateInput.value && fields.stay === form.elements.stay.value && fields.nights === form.elements.nights.value) {
     busy = data.days || busy;
-    renderCalendar();
+    updateRequest();
     showResult(t("Someone just booked those dates", 'Эти даты только что заняли'), t("The calendar is updated. Pick other dates, or tell us in the chat which ones work for you.", 'Календарь обновлён. Выберите другие даты и напишите нам в чате, какие.'), false);
     return;
   }
 }
 
-// What can still stop a request: no arrival date, dates taken, a holiday stay too short (V, 2026-11-09).
-// The form is novalidate, so a wrong group size reaches this handler and is corrected here instead of refused.
 form.addEventListener('submit', e => {
   e.preventDefault();
-  form.elements.guests.value = guestsGiven() ? guestCount() : ''; // a group of 0 or 40 is corrected rather than refused
-  if (!form.reportValidity()) return;
-  if (busy) {
-    if (!dateInput.value) { calStatus.textContent = t("Pick a check-in day on the calendar.", 'Выберите день приезда в календаре.'); cal.scrollIntoView({ block: 'center' }); return; }
-    if (clashes().length || tooShort()) { leaving = false; renderCalendar(); cal.scrollIntoView({ block: 'center' }); return; }
-  }
+  if (!form.reportValidity() || !complete()) return;
   viaSms = e.submitter?.dataset.via === 'sms';
+  formStep('form_send_tap', { channel: viaSms ? 'sms' : 'whatsapp' });
   sentRequest = requestText();
-  qrUrl = `https://wa.me/${WA}?text=${encodeURIComponent(requestText(false))}`;
+  qrUrl = waMessage(requestText(false));
   const text = encodeURIComponent(sentRequest);
-  const wa = `https://wa.me/${WA}?text=${text}`;
+  const wa = waMessage(sentRequest);
   const sms = `sms:+${WA}?&body=${text}`;
   document.querySelector('#wa-link').href = wa;
   document.querySelector('#sms-link').href = sms;
@@ -649,28 +767,58 @@ if ('IntersectionObserver' in window) {
     entries.forEach(e => e.isIntersecting ? covering.add(e.target) : covering.delete(e.target));
     update();
   }, { threshold: 0.05 });
-  document.querySelectorAll('.offer-card, #request, .section-cta').forEach(el => cover.observe(el));
+  document.querySelectorAll('.offer-card, #request-form, .band, #snowmobiles, .section-cta, #questions').forEach(el => cover.observe(el));
 }
 
 // ---- rates card: the three prices split by the group size; past 10 people the price is agreed separately ----
 const calc = document.querySelector('.offer-calc');
 if (calc) {
-  let people = 10;
   const money = x => {
     const r = Math.round(x);
     return (r === x ? '' : '≈') + '$' + String(r).replace(/\B(?=(\d{3})+$)/g, ru ? ' ' : ',');
   };
   const draw = () => {
-    const over = people > 10;
-    calc.querySelector('output').textContent = over ? '10+' : people;
-    calc.querySelector('[data-step="-1"]').disabled = people <= 1;
-    calc.querySelector('[data-step="1"]').disabled = over;
+    const people = guestCount();
+    const over = bigGroup();
     calc.querySelectorAll('.offer-per').forEach(el => { el.hidden = over; });
     calc.querySelector('.offer-over').hidden = !over;
     calc.querySelectorAll('[data-sum]').forEach(el => {
       const m = money(el.dataset.sum / people);
       el.textContent = el.hasAttribute('data-plus') ? m.replace('$', '+$') : m;
     });
+    const size = guestsGiven() ? t(` for a group of ${people}`, ` на ${people} чел.`) : '';
+    const question = t(`Hi! Could you tell me about renting the cabin and sauna at Exit 168${size}?`, `Здравствуйте! Подскажите, пожалуйста, условия аренды дома с баней в Exit 168${size || '.'}`);
+    document.querySelector('.offer-card a[href^="https://wa.me/"]').href = waMessage(question);
   };
-  calc.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => { people += +b.dataset.step; draw(); }));
+  form.elements.guests.addEventListener('input', draw);
+  draw();
 }
+
+function waMessage(message) {
+  return `https://wa.me/${WA}?text=${encodeURIComponent(message)}`;
+}
+document.querySelectorAll('.ask a:first-child, #questions a[href^="https://wa.me/"], footer a[href^="https://wa.me/"]').forEach(a => {
+  a.href = waMessage(t('Hi! I have a question about the cabin and sauna at Exit 168.', 'Здравствуйте! У меня вопрос про аренду дома с баней в Exit 168.'));
+});
+document.querySelector('.faq a[href^="https://wa.me/"]').href = waMessage(t('Hi! What are the monthly rates at Exit 168?', 'Здравствуйте! Подскажите, пожалуйста, условия аренды Exit 168 на месяц.'));
+document.querySelector('#visit a').href = waMessage(t('Hi Andrey! I’d like to see the cabin and sauna at Exit 168 before booking. When could I visit?', 'Здравствуйте, Андрей! Хотим посмотреть дом и баню в Exit 168 до бронирования. Когда можно приехать?'));
+
+function showCalendar(on) {
+  cal.hidden = !on;
+  document.querySelector('#date-field').hidden = on;
+  dateInput.required = !on;
+  updateRequest();
+}
+loading = true;
+busy = {};
+showCalendar(true);
+loadBusy().then(() => {
+  loading = false;
+  updateRequest();
+}).catch(() => {
+  loading = false;
+  busy = null;
+  formStep('form_calendar_error');
+  showCalendar(false);
+  document.querySelector('.manual-note').hidden = false;
+});

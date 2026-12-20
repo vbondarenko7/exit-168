@@ -23,7 +23,7 @@
 <link rel="preload" as="font" href="../assets/forum-cyrillic.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="../assets/forum-latin.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="../assets/manrope-cyrillic.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=20261220">
 <script>document.documentElement.classList.add('js')</script>
 <script>
 // counters run on the live site only, and never in our own browsers: ?notrack switches them off
@@ -146,24 +146,24 @@ fbq('track', 'PageView');
     <a href="#place">Что здесь</a>
     <a href="#banya">Баня</a>
     <a href="#rates">Цены</a>
-    <a href="#route">Как всё устроено</a>
     <a href="#winter">Зима</a>
+    <a href="#route">Как всё устроено</a>
     <a href="#where">Где это</a>
     <a href="#faq">Вопросы</a>
   </nav>
   <div class="lang" aria-label="Язык сайта"><span aria-current="page">RU</span><a href="../" hreflang="en" lang="en">EN</a></div>
   <a class="nav-phone" href="tel:+19169075365" aria-label="Позвонить: 916-907-5365"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"/></svg><span>916-907-5365</span></a>
-  <a class="nav-action" href="#request">Забронировать</a>
+  <a class="nav-action" href="#request">Проверить даты</a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню"><span></span><span></span></button>
   <nav id="mobile-nav" class="mobile-nav" aria-label="Мобильное меню" hidden>
     <a href="#place">Что здесь</a>
     <a href="#banya">Баня</a>
     <a href="#rates">Цены</a>
-    <a href="#route">Как всё устроено</a>
     <a href="#winter">Зима</a>
+    <a href="#route">Как всё устроено</a>
     <a href="#where">Где это</a>
     <a href="#faq">Вопросы</a>
-    <a href="#request">Забронировать</a>
+    <a href="#request">Проверить даты</a>
     <a href="tel:+19169075365">Позвонить: 916-907-5365</a>
   </nav>
 </header>
@@ -186,7 +186,7 @@ fbq('track', 'PageView');
     <p class="hero-where">Калифорния, Сьерра-Невада. <span class="nowrap">Полтора часа от&nbsp;Сакраменто.</span></p>
     <p class="hero-sub">$500&nbsp;за&nbsp;день или $1&nbsp;000 с&nbsp;ночёвкой, плюс уборка $250&nbsp;— <span class="nowrap">на&nbsp;компанию до&nbsp;10&nbsp;человек.</span></p>
     <div class="actions">
-      <a class="button primary" href="#request">Забронировать</a>
+      <a class="button primary" href="#request">Проверить даты</a>
     </div>
   </div>
 </section>
@@ -215,11 +215,26 @@ fbq('track', 'PageView');
   <h2>Свой дом в&nbsp;горах <br>на&nbsp;день или с&nbsp;ночёвкой</h2>
   <p>Здесь никто не&nbsp;живёт, персонала нет. Вы снимаете дом, баню, реку и&nbsp;поляну вокруг них. Дом и&nbsp;баня на&nbsp;это время только ваши: приезжаете своей компанией и&nbsp;хозяйничаете сами. На&nbsp;остальной земле, а&nbsp;это 168&nbsp;акров, иногда бывают другие события, например свадьба. Шуметь можно: соседей рядом нет.</p>
   <figure class="deal-video">
-    <video controls preload="none" playsinline data-poster="../assets/video/exit168-poster.webp" width="1280" height="720" aria-label="Видео о месте, три минуты">
-      <source src="../assets/video/exit168-ru-720.mp4" type="video/mp4">
-    </video>
+    <div class="deal-screen">
+      <video controls preload="none" playsinline width="1280" height="720" aria-label="Видео о месте, три минуты">
+        <source src="../assets/video/exit168-ru-720.mp4" type="video/mp4">
+      </video>
+      <button class="deal-play" type="button" aria-label="Включить видео о месте, три минуты">
+        <picture><source type="image/avif" srcset="../assets/img/hero-river-sauna-800.avif 800w, ../assets/img/hero-river-sauna.avif 1672w" sizes="(max-width: 1000px) 100vw, 960px"><img src="../assets/img/hero-river-sauna-800.webp" srcset="../assets/img/hero-river-sauna-800.webp 800w, ../assets/img/hero-river-sauna.webp 1672w" sizes="(max-width: 1000px) 100vw, 960px" width="1672" height="941" loading="lazy" alt=""></picture>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.6v14.8L20 12Z"/></svg></span>
+      </button>
+    </div>
     <figcaption>Видео о&nbsp;месте, три минуты</figcaption>
   </figure>
+</section>
+
+<section id="visit" class="band" aria-labelledby="visit-title">
+  <picture><source type="image/avif" srcset="../assets/img/estate-winter-800.avif 800w, ../assets/img/estate-winter-1536.avif 1536w" sizes="(max-width: 900px) 100vw, 800px"><img src="../assets/img/estate-winter-800.webp" srcset="../assets/img/estate-winter-800.webp 800w, ../assets/img/estate-winter-1536.webp 1536w" sizes="(max-width: 900px) 100vw, 800px" width="1536" height="1024" loading="lazy" alt="Зимний вид на дом и реку сверху. Иллюстрация."></picture>
+  <div>
+    <h2 id="visit-title">Приезжайте в&nbsp;гости</h2>
+    <p>Хотите посмотреть дом и&nbsp;баню до&nbsp;бронирования? Наш управляющий Андрей всё покажет и&nbsp;ответит на&nbsp;вопросы. Обычно он здесь по&nbsp;выходным. Просмотр бесплатный и&nbsp;ни&nbsp;к&nbsp;чему не&nbsp;обязывает.</p>
+  </div>
+  <a class="button black" href="https://wa.me/19169075365" target="_blank" rel="noopener"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Договориться с&nbsp;Андреем</a>
 </section>
 
 <section id="banya" class="ritual">
@@ -301,7 +316,7 @@ fbq('track', 'PageView');
       <div><strong>+$250</strong><span>Уборка</span></div>
       <div class="offer-who">
         <span id="offer-who">Сколько вас</span>
-        <div class="offer-step" role="group" aria-labelledby="offer-who">
+        <div class="offer-step" role="group" aria-labelledby="offer-who" data-for="guests">
           <button type="button" data-step="-1" aria-label="Меньше человек"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
           <output aria-live="polite">10</output>
           <button type="button" data-step="1" aria-label="Больше человек"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
@@ -322,19 +337,167 @@ fbq('track', 'PageView');
       <li class="offer-line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5"/><path d="M15.5 5.8a3 3 0 0 1 0 5.6"/><path d="M17 14.3c2 .6 3.5 2.6 3.5 5.2"/></svg><span><b>Больше 10&nbsp;человек, на&nbsp;месяц и&nbsp;дольше</b>&nbsp;— обсуждаем отдельно</span></li>
     </ul>
     <div class="actions">
-      <a class="button primary" href="#request">Забронировать</a>
-      <a class="button black" href="https://wa.me/19169075365" target="_blank" rel="noopener">Написать в&nbsp;WhatsApp</a>
+      <a class="button primary" href="#request">Проверить даты</a>
+      <a class="button black" href="https://wa.me/19169075365" target="_blank" rel="noopener">Задать вопрос в&nbsp;WhatsApp</a>
     </div>
   </div>
-  <!-- under the rates: the shared-sauna chat in Telegram with its blue button, back as it stood before 12 December, and under it
-       the one bath day that has a date, Epiphany, with a picture; the men's and women's days left this block (V, 19 December 2026).
-       Telegram logo: Simple Icons, CC0; the plane is cut out of the circle, so the logo shows white over Telegram blue -->
-  <aside class="share" aria-labelledby="share-title">
-    <h2 id="share-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#fff"/><path fill="#2AABEE" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Баня вскладчину</h2>
-    <p>Вас двое или трое, а&nbsp;место сдаётся целиком? Теперь его можно снять вскладчину. В&nbsp;нашем чате в&nbsp;Telegram собираются в&nbsp;компанию: пишут, на&nbsp;какой день хотят, и&nbsp;делят аренду на&nbsp;всех. Заходите, если ищете друзей по&nbsp;бане.</p>
-    <a class="button telegram" href="https://t.me/+cDmJ7kcQvQFmZTUx" target="_blank" rel="noopener"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Открыть чат в&nbsp;Telegram</a>
-    <a class="share-day" href="kreshchenie/"><img src="../assets/video/kreshchenie-river-poster.webp" width="1024" height="576" loading="lazy" alt="Наша река у&nbsp;бани в&nbsp;снегу, 7&nbsp;декабря"><span><b>Крещение, 19&nbsp;января</b>Общий банный день: баня, прорубь, шашлык. Можно с&nbsp;детьми, $50 со&nbsp;взрослого.</span></a>
-  </aside>
+</section>
+
+<section id="winter">
+  <header class="section-head">
+    <h2>Зимой снега бывает по&nbsp;крышу</h2>
+  </header>
+  <div class="winter-grid strip">
+    <button class="photo" data-photo="winter-night" aria-label="Открыть фото дома под снегом ночью">
+      <picture><source media="(max-width: 600px)" type="image/avif" srcset="../assets/img/winter-night-800.avif"><source media="(max-width: 600px)" srcset="../assets/img/winter-night-800.webp"><source type="image/avif" srcset="../assets/img/winter-night-800.avif 800w, ../assets/img/winter-night-1350.avif 1350w" sizes="(max-width: 600px) 100vw, 42vw"><img src="../assets/img/winter-night-800.webp" srcset="../assets/img/winter-night-800.webp 800w, ../assets/img/winter-night-1350.webp 1350w" sizes="(max-width: 600px) 100vw, 42vw" width="800" height="1067" alt="Дом ночью, занесённый снегом по самую крышу, подсвеченные сосны и звёзды" loading="lazy"></picture>
+    </button>
+    <button class="photo" data-photo="winter-river" aria-label="Открыть фото реки между сугробами">
+      <picture><source media="(max-width: 600px)" type="image/avif" srcset="../assets/img/winter-river-800.avif"><source media="(max-width: 600px)" srcset="../assets/img/winter-river-800.webp"><source type="image/avif" srcset="../assets/img/winter-river-800.avif 800w, ../assets/img/winter-river-1500.avif 1500w" sizes="(max-width: 600px) 50vw, 58vw"><img src="../assets/img/winter-river-800.webp" srcset="../assets/img/winter-river-800.webp 800w, ../assets/img/winter-river-1500.webp 1500w" sizes="(max-width: 600px) 50vw, 58vw" width="800" height="450" alt="Тёмная вода Южной Юбы между заснеженными валунами под синим небом" loading="lazy"></picture>
+    </button>
+    <button class="photo" data-photo="winter-cabin" aria-label="Открыть фото дома зимой со следом снегохода">
+      <picture><source media="(max-width: 600px)" type="image/avif" srcset="../assets/img/winter-cabin-800.avif"><source media="(max-width: 600px)" srcset="../assets/img/winter-cabin-800.webp"><source type="image/avif" srcset="../assets/img/winter-cabin-800.avif 800w, ../assets/img/winter-cabin-1600.avif 1600w" sizes="(max-width: 600px) 50vw, 58vw"><img src="../assets/img/winter-cabin-800.webp" srcset="../assets/img/winter-cabin-800.webp 800w, ../assets/img/winter-cabin-1600.webp 1600w" sizes="(max-width: 600px) 50vw, 58vw" width="800" height="600" alt="Дом с зелёной крышей почти целиком в снегу, к нему ведёт след снегохода" loading="lazy"></picture>
+      <span class="photo-label">След снегохода</span>
+    </button>
+    <button class="photo" data-photo="winter-trench" aria-label="Открыть фото тропы в снегу к двери дома">
+      <picture><source media="(max-width: 600px)" type="image/avif" srcset="../assets/img/winter-trench-800.avif"><source media="(max-width: 600px)" srcset="../assets/img/winter-trench-800.webp"><source type="image/avif" srcset="../assets/img/winter-trench-800.avif 800w, ../assets/img/winter-trench-941.avif 941w" sizes="(max-width: 600px) 50vw, 42vw"><img src="../assets/img/winter-trench-800.webp" srcset="../assets/img/winter-trench-800.webp 800w, ../assets/img/winter-trench-941.webp 941w" sizes="(max-width: 600px) 50vw, 42vw" width="800" height="1422" alt="Тропа к двери дома, прокопанная в снегу выше человеческого роста, сверху синее небо и сосны" loading="lazy"></picture>
+      <span class="photo-label">Тропа к двери</span>
+    </button>
+    <button class="photo" data-photo="winter-mountain" aria-label="Открыть фото реки под заснеженным хребтом">
+      <picture><source media="(max-width: 600px)" type="image/avif" srcset="../assets/img/winter-mountain-800.avif"><source media="(max-width: 600px)" srcset="../assets/img/winter-mountain-800.webp"><source type="image/avif" srcset="../assets/img/winter-mountain-800.avif 800w, ../assets/img/winter-mountain-1600.avif 1600w" sizes="(max-width: 600px) 50vw, 58vw"><img src="../assets/img/winter-mountain-800.webp" srcset="../assets/img/winter-mountain-800.webp 800w, ../assets/img/winter-mountain-1600.webp 1600w" sizes="(max-width: 600px) 50vw, 58vw" width="800" height="450" alt="Южная Юба между валунами под снежными шапками, сосны и заснеженный хребет под синим небом" loading="lazy"></picture>
+    </button>
+  </div>
+</section>
+
+<!-- In summer this block and its row in the form become the quads (V, 20 December 2026). -->
+<section id="snowmobiles" aria-labelledby="sled-title">
+  <header class="sled-head">
+    <h2 id="sled-title">Катайтесь на&nbsp;снегоходах</h2>
+    <p>Сдаём снегоходы Ski‑Doo на&nbsp;день, всего их&nbsp;три. Можно взять вместе с&nbsp;домом и&nbsp;баней, можно отдельно. Кататься по&nbsp;нашей территории, по&nbsp;ровным участкам: в&nbsp;глубокий снег нельзя.</p>
+  </header>
+  <div class="sled-photos">
+    <picture><source type="image/avif" srcset="../assets/img/ski-doo-800.avif 800w, ../assets/img/ski-doo-1200.avif 1200w" sizes="(max-width: 900px) 100vw, 700px"><img src="../assets/img/ski-doo-800.webp" srcset="../assets/img/ski-doo-800.webp 800w, ../assets/img/ski-doo-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 700px" width="1200" height="900" loading="lazy" alt="Три наших снегохода Ski-Doo"></picture>
+    <picture><source type="image/avif" srcset="../assets/img/winter-snowmobile-800.avif 800w, ../assets/img/winter-snowmobile-1440.avif 1440w" sizes="(max-width: 900px) 100vw, 660px"><img src="../assets/img/winter-snowmobile-800.webp" width="1440" height="1080" loading="lazy" alt="Вид с нашего снегохода: накатанный след по снегу уходит в сосновый лес"></picture>
+  </div>
+  <div class="sled-copy">
+    <dl class="sled-prices">
+      <div><dd>$500</dd><dt>За&nbsp;снегоход в&nbsp;день</dt></div>
+      <div><dd>$1&nbsp;350</dd><dt>Все три на&nbsp;день</dt></div>
+    </dl>
+    <ul>
+      <li>Шлемы выдаём</li>
+      <li>Возвратный депозит $500 за&nbsp;каждый снегоход</li>
+      <li>Страховка своя или наша, $50 в&nbsp;день за&nbsp;каждый</li>
+      <li>Наличие на&nbsp;вашу дату подтвердит Андрей</li>
+    </ul>
+    <a class="button black" id="add-sled" href="#request"><svg class="icon" viewBox="0 0 36 24" aria-hidden="true"><path d="M5 15.5h11.5a2.75 2.75 0 0 1 0 5.5H5a2.75 2.75 0 0 1 0-5.5ZM3 12.6c.6-2.2 1.8-3.1 3.6-3.1h7.2l3.4 2.2 3.3-3.2 7.2 2.3c1.8.6 2.6 1.6 2.4 3.2l-.2 1.5H20M3 12.6l1.6 2.9M20.5 8.5 18.6 3l6.2 6.8M14.2 5.7l3.2.7 1.2 3.9M25.5 15.5l1.6 5.5M20.5 21h10.6c1.6 0 2.7-.8 2.9-2.6"/></svg><span>Добавить снегоход</span></a>
+  </div>
+</section>
+
+<section id="request">
+  <header class="section-head">
+    <h2>Выберите даты</h2>
+  </header>
+  <div class="contact-panels">
+    <form id="request-form" novalidate data-api="https://exit168-booking.exit168.workers.dev">
+      <fieldset id="stay-choice">
+        <legend>Что бронируете?</legend>
+        <div class="rate-options">
+          <label><input type="radio" name="stay" value="overnight" required><span><b>Дом и&nbsp;баню с&nbsp;ночёвкой</b><small>$1&nbsp;000<i>за&nbsp;ночь</i></small><em>с&nbsp;12:00 до&nbsp;10:00 утра</em></span></label>
+          <label><input type="radio" name="stay" value="day" required><span><b>Дом и&nbsp;баню на&nbsp;день</b><small>$500<i>за&nbsp;день</i></small><em>с&nbsp;12:00 до&nbsp;21:00</em></span></label>
+          <label><input type="radio" name="stay" value="sled" required><span><b>Только снегоходы</b><small>$500<i>за&nbsp;день</i></small><em>без дома и&nbsp;бани</em></span></label>
+        </div>
+      </fieldset>
+      <div class="calendar" id="calendar" hidden>
+        <p class="cal-label">Одна дата&nbsp;— один день или ночь. На&nbsp;несколько дней выберите первый и&nbsp;последний.</p>
+        <div class="cal-head">
+          <button type="button" class="cal-prev" aria-label="Предыдущий месяц"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+          <p class="cal-title" aria-live="polite"></p>
+          <button type="button" class="cal-next" aria-label="Следующий месяц"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <div class="cal-grid"></div>
+        <ul class="cal-legend"><li class="free">Свободно</li><li class="busy">Занято</li><li><button class="cal-clear" type="button" hidden>Сбросить даты</button></li></ul>
+        <p class="cal-status" id="cal-status" aria-live="polite"></p>
+      </div>
+      <p class="manual-note" hidden>Календарь не загрузился. Укажите даты, и мы проверим их в переписке.</p>
+      <div class="form-row">
+        <label id="date-field">Дата приезда<input type="date" name="date" required></label>
+        <label id="nights-field" hidden><span>Сколько ночей</span><select name="nights"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+      </div>
+      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="add-row" id="group-row">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.2a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8ZM2.6 19.6c0-3.4 2.8-5.6 6.4-5.6s6.4 2.2 6.4 5.6M15.6 4.8a3.4 3.4 0 0 1 0 6M18 14.6c2.1.8 3.4 2.6 3.4 5"/></svg>
+        <span id="guests-label">Сколько вас, <small>включая детей</small></span>
+        <div class="offer-step" role="group" aria-labelledby="guests-label" data-for="guests">
+          <button type="button" data-step="-1" aria-label="Меньше человек"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+          <output aria-live="polite">до&nbsp;10</output>
+          <button type="button" data-step="1" aria-label="Больше человек"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+        </div>
+        <input type="hidden" name="guests">
+      </div>
+      <div id="sleds">
+        <div class="add-row">
+          <svg class="icon" viewBox="0 0 36 24" aria-hidden="true"><path d="M5 15.5h11.5a2.75 2.75 0 0 1 0 5.5H5a2.75 2.75 0 0 1 0-5.5ZM3 12.6c.6-2.2 1.8-3.1 3.6-3.1h7.2l3.4 2.2 3.3-3.2 7.2 2.3c1.8.6 2.6 1.6 2.4 3.2l-.2 1.5H20M3 12.6l1.6 2.9M20.5 8.5 18.6 3l6.2 6.8M14.2 5.7l3.2.7 1.2 3.9M25.5 15.5l1.6 5.5M20.5 21h10.6c1.6 0 2.7-.8 2.9-2.6"/></svg>
+          <span id="sleds-label">Снегоходы <small>$500 в&nbsp;день, все&nbsp;три&nbsp;$1&nbsp;350</small></span>
+          <div class="offer-step" role="group" aria-labelledby="sleds-label" data-for="sleds">
+          <button type="button" data-step="-1" aria-label="Убрать снегоход"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+          <output aria-live="polite">0</output>
+          <button type="button" data-step="1" aria-label="Добавить снегоход"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+        </div>
+          <input type="hidden" id="sled-count" value="0">
+        </div>
+        <label class="group-size" hidden>День катания<select id="ride-day"></select></label>
+        <p class="note" id="sled-terms" hidden>Возвратный депозит <span id="sled-deposit"></span>. Страховка своя или $50 в&nbsp;день за&nbsp;каждый. Наличие подтвердим в&nbsp;чате.</p>
+      </div>
+      <div id="quote" hidden>
+        <dl class="estimate">
+          <div id="rent-row"><dt>Аренда · <span id="stay-duration"></span></dt><dd id="rate-rent"></dd></div>
+          <div id="cleaning-row"><dt>Уборка за весь срок</dt><dd>$250</dd></div>
+          <div id="sled-row" hidden><dt id="sled-label">Снегоходы на&nbsp;день</dt><dd id="rate-sled"></dd></div>
+        </dl>
+        <p id="rate-big" hidden>Вас больше десяти. Стоимость аренды уточним в&nbsp;чате.</p>
+        <p class="payment" id="hold-note">После подтверждения вносите <b id="rate-hold"></b> за&nbsp;бронь. Эта сумма входит в&nbsp;аренду.</p>
+        <details class="extra"><summary>Добавить пожелание</summary>
+          <label>Комментарий к заявке<textarea name="notes" class="ym-disable-keys" maxlength="850" rows="3" placeholder="Ретрит, рыбалка, эндуро, кемпинг, собака, дети, день рождения, вопрос"></textarea></label>
+        </details>
+        <div class="book-ways">
+          <button class="button primary submit" type="submit"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Забронировать</button>
+          <button class="button black submit phone-only" type="submit" data-via="sms"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>Написать SMS</button>
+          <a class="button black" href="tel:+19169075365"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"/></svg>Позвонить</a>
+        </div>
+        <p class="note">В&nbsp;чате нажмите «Отправить». Ответим в&nbsp;течение суток. На&nbsp;сайте платить не&nbsp;нужно.</p>
+        <p class="note estimate-note" id="rate-bonus" hidden>Бонус от&nbsp;трёх ночей: можно кататься на&nbsp;своей технике, охотиться и&nbsp;гулять по&nbsp;всей земле, 168&nbsp;акров. Земля общая, мы тоже ею пользуемся.</p>
+      </div>
+      <p class="ask"><a href="https://wa.me/19169075365" target="_blank" rel="noopener">Задать вопрос без выбора дат</a> · <a href="tel:+19169075365">Позвонить</a></p>
+      <div id="request-result" hidden tabindex="-1" aria-live="polite">
+        <h3 id="result-title"></h3>
+        <p id="result-text"></p>
+        <div class="ways">
+          <div class="actions">
+            <a class="button primary" id="wa-link" href="https://wa.me/19169075365" target="_blank" rel="noopener">Открыть WhatsApp</a>
+            <a class="button black phone-only" id="sms-link" href="sms:+19169075365">Отправить SMS</a>
+            <a class="button black phone-only" href="tel:+19169075365">Позвонить</a>
+            <button class="button black desk-only" id="qr-button" type="button" aria-expanded="false" aria-controls="qr-panel">QR-код для телефона</button>
+            <button class="button black desk-only" id="request-copy" type="button">Скопировать заявку</button>
+          </div>
+          <div id="qr-panel" hidden>
+            <p>Наведите камеру телефона на&nbsp;код&nbsp;— откроется WhatsApp с&nbsp;заявкой.</p>
+            <div class="wa-qr" id="wa-qr"></div>
+          </div>
+          <p class="desk-only">Нет WhatsApp? Позвоните или пришлите SMS на&nbsp;<span class="nowrap">916-907-5365</span>, скопированную заявку можно вставить в&nbsp;сообщение.</p>
+        </div>
+      </div>
+    </form>
+    <details class="contact-info booking-steps">
+      <summary><span><b>Как проходит бронь</b><small>Оплата, отмена и&nbsp;возврат</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+      <dl>
+        <div><dt>Сейчас</dt><dd>Выберите даты и&nbsp;отправьте готовую заявку в&nbsp;WhatsApp или по&nbsp;SMS. Можно и&nbsp;позвонить.</dd></div>
+        <div><dt>В&nbsp;течение суток</dt><dd>Подтверждаем даты в&nbsp;том&nbsp;же чате. После этого переведите бронь, $250 за&nbsp;день или $500 за&nbsp;сутки, через Zelle на&nbsp;<span class="pay-to">equipmentleasellc@<wbr>gmail.com</span>, получатель&nbsp;— Equipment&nbsp;Lease&nbsp;LLC. Даты ваши, когда она придёт, до&nbsp;этого их может забронировать кто-то другой.</dd></div>
+        <div><dt>За&nbsp;три дня до&nbsp;приезда</dt><dd>Оплачиваете остаток аренды, уборку $250 и&nbsp;security deposit через Zelle на&nbsp;ту&nbsp;же почту. Если к&nbsp;этому дню оплаты нет, даты освобождаются, а&nbsp;бронь не&nbsp;возвращается.</dd></div>
+        <div><dt>После выезда</dt><dd>Возвращаем security deposit в&nbsp;течение 7&nbsp;дней. Если что‑то сломано, вычтем из&nbsp;него ремонт.</dd></div>
+        <div><dt>Если передумали</dt><dd>Отменили за&nbsp;три дня до&nbsp;приезда или раньше&nbsp;— бронь вернём целиком. Отменили позже&nbsp;— она не&nbsp;возвращается.</dd></div>
+      </dl>
+    </details>
+  </div>
 </section>
 
 <section id="route" class="route">
@@ -360,32 +523,7 @@ fbq('track', 'PageView');
       <div><dt>Воду</dt><dd>Есть&nbsp;ли на&nbsp;месте питьевая вода, спросите у&nbsp;нас перед поездкой.</dd></div>
     </dl>
   </div>
-  <div class="actions section-cta"><a class="button primary" href="#request">Забронировать</a></div>
-</section>
-
-<section id="winter">
-  <header class="section-head">
-    <h2>Зимой снега бывает по&nbsp;крышу</h2>
-  </header>
-  <div class="winter-grid">
-    <button class="photo" data-photo="winter-night" aria-label="Открыть фото дома под снегом ночью">
-      <picture><source media="(max-width: 600px)" type="image/avif" srcset="../assets/img/winter-night-800.avif"><source media="(max-width: 600px)" srcset="../assets/img/winter-night-800.webp"><source type="image/avif" srcset="../assets/img/winter-night-800.avif 800w, ../assets/img/winter-night-1350.avif 1350w" sizes="(max-width: 600px) 100vw, 42vw"><img src="../assets/img/winter-night-800.webp" srcset="../assets/img/winter-night-800.webp 800w, ../assets/img/winter-night-1350.webp 1350w" sizes="(max-width: 600px) 100vw, 42vw" width="800" height="1067" alt="Дом ночью, занесённый снегом по самую крышу, подсвеченные сосны и звёзды" loading="lazy"></picture>
-    </button>
-    <button class="photo" data-photo="winter-river" aria-label="Открыть фото реки между сугробами">
-      <picture><source media="(max-width: 600px)" type="image/avif" srcset="../assets/img/winter-river-800.avif"><source media="(max-width: 600px)" srcset="../assets/img/winter-river-800.webp"><source type="image/avif" srcset="../assets/img/winter-river-800.avif 800w, ../assets/img/winter-river-1500.avif 1500w" sizes="(max-width: 600px) 50vw, 58vw"><img src="../assets/img/winter-river-800.webp" srcset="../assets/img/winter-river-800.webp 800w, ../assets/img/winter-river-1500.webp 1500w" sizes="(max-width: 600px) 50vw, 58vw" width="800" height="450" alt="Тёмная вода Южной Юбы между заснеженными валунами под синим небом" loading="lazy"></picture>
-    </button>
-    <button class="photo" data-photo="winter-cabin" aria-label="Открыть фото дома зимой со следом снегохода">
-      <picture><source media="(max-width: 600px)" type="image/avif" srcset="../assets/img/winter-cabin-800.avif"><source media="(max-width: 600px)" srcset="../assets/img/winter-cabin-800.webp"><source type="image/avif" srcset="../assets/img/winter-cabin-800.avif 800w, ../assets/img/winter-cabin-1600.avif 1600w" sizes="(max-width: 600px) 50vw, 58vw"><img src="../assets/img/winter-cabin-800.webp" srcset="../assets/img/winter-cabin-800.webp 800w, ../assets/img/winter-cabin-1600.webp 1600w" sizes="(max-width: 600px) 50vw, 58vw" width="800" height="600" alt="Дом с зелёной крышей почти целиком в снегу, к нему ведёт след снегохода" loading="lazy"></picture>
-      <span class="photo-label">След снегохода</span>
-    </button>
-    <button class="photo" data-photo="winter-trench" aria-label="Открыть фото тропы в снегу к двери дома">
-      <picture><source media="(max-width: 600px)" type="image/avif" srcset="../assets/img/winter-trench-800.avif"><source media="(max-width: 600px)" srcset="../assets/img/winter-trench-800.webp"><source type="image/avif" srcset="../assets/img/winter-trench-800.avif 800w, ../assets/img/winter-trench-941.avif 941w" sizes="(max-width: 600px) 50vw, 42vw"><img src="../assets/img/winter-trench-800.webp" srcset="../assets/img/winter-trench-800.webp 800w, ../assets/img/winter-trench-941.webp 941w" sizes="(max-width: 600px) 50vw, 42vw" width="800" height="1422" alt="Тропа к двери дома, прокопанная в снегу выше человеческого роста, сверху синее небо и сосны" loading="lazy"></picture>
-      <span class="photo-label">Тропа к двери</span>
-    </button>
-    <button class="photo" data-photo="winter-mountain" aria-label="Открыть фото реки под заснеженным хребтом">
-      <picture><source media="(max-width: 600px)" type="image/avif" srcset="../assets/img/winter-mountain-800.avif"><source media="(max-width: 600px)" srcset="../assets/img/winter-mountain-800.webp"><source type="image/avif" srcset="../assets/img/winter-mountain-800.avif 800w, ../assets/img/winter-mountain-1600.avif 1600w" sizes="(max-width: 600px) 50vw, 58vw"><img src="../assets/img/winter-mountain-800.webp" srcset="../assets/img/winter-mountain-800.webp 800w, ../assets/img/winter-mountain-1600.webp 1600w" sizes="(max-width: 600px) 50vw, 58vw" width="800" height="450" alt="Южная Юба между валунами под снежными шапками, сосны и заснеженный хребет под синим небом" loading="lazy"></picture>
-    </button>
-  </div>
+  <div class="actions section-cta"><a class="button primary" href="#request">Проверить даты</a></div>
 </section>
 
 <section id="where">
@@ -538,6 +676,15 @@ fbq('track', 'PageView');
   <p class="subtitle nature-note">Бронируете вы дом, баню, реку и&nbsp;поляну вокруг них. От&nbsp;трёх ночей есть бонус: можно бывать на&nbsp;всей земле, 168&nbsp;акров. Она общая, мы тоже ею пользуемся. Напишите в&nbsp;комментарии к&nbsp;брони, что задумали, и&nbsp;мы скажем, получится&nbsp;ли.</p>
 </section>
 
+<section id="share" class="band" aria-labelledby="share-title">
+  <picture><source type="image/avif" srcset="../assets/img/sauna-800.avif 800w, ../assets/img/sauna-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 800px"><img src="../assets/img/sauna-800.webp" width="1600" height="1200" loading="lazy" alt="Деревянная парная в Exit 168"></picture>
+  <div>
+    <h2 id="share-title">Баня вскладчину</h2>
+    <p>Вас двое или трое? Напишите в&nbsp;нашем чате в&nbsp;Telegram, когда хотите в&nbsp;баню. Там можно найти компанию, выбрать общий день и&nbsp;разделить стоимость аренды на&nbsp;всех.</p>
+  </div>
+  <a class="button telegram" href="https://t.me/+cDmJ7kcQvQFmZTUx" target="_blank" rel="noopener"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Найти компанию в&nbsp;Telegram</a>
+</section>
+
 <section class="faq" id="faq">
   <header class="section-head">
     <h2>Вопросы</h2>
@@ -582,93 +729,15 @@ fbq('track', 'PageView');
   </div>
 </section>
 
-<section id="request">
-  <header class="section-head">
-    <h2>Выберите даты</h2>
-  </header>
-  <div class="contact-panels">
-    <form id="request-form" novalidate data-api="https://exit168-booking.exit168.workers.dev">
-      <fieldset>
-        <legend>На&nbsp;сколько</legend>
-        <div class="rate-options">
-          <label><input type="radio" name="stay" value="overnight" checked><span>С&nbsp;ночёвкой <strong>$1&nbsp;000 + уборка $250</strong></span></label>
-          <label><input type="radio" name="stay" value="day"><span>День <strong>$500 + уборка $250</strong></span></label>
-        </div>
-      </fieldset>
-      <div class="calendar" id="calendar" hidden>
-        <p class="cal-label">Приезд и отъезд</p>
-        <div class="cal-head">
-          <button type="button" class="cal-prev" aria-label="Предыдущий месяц"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
-          <p class="cal-title" aria-live="polite"></p>
-          <button type="button" class="cal-next" aria-label="Следующий месяц"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-        </div>
-        <div class="cal-grid"></div>
-        <ul class="cal-legend"><li class="free">Свободно</li><li class="busy">Занято</li></ul>
-        <p class="cal-status" id="cal-status" aria-live="polite"></p>
-      </div>
-      <div class="form-row">
-        <label id="date-field">Дата приезда<input type="date" name="date" required></label>
-        <label id="nights-field" hidden>Сколько ночей<select name="nights"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
-        <label>Сколько вас, с&nbsp;детьми<input type="number" name="guests" min="1" max="15" step="1" inputmode="numeric" placeholder="В&nbsp;цену входит до&nbsp;10"></label>
-      </div>
-      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <label>Что-то ещё <span>(необязательно)</span><textarea name="notes" maxlength="1000" rows="3" placeholder="Ретрит, рыбалка, эндуро, кемпинг, собака, дети, день рождения, вопрос"></textarea></label>
-      <dl class="estimate">
-        <div id="rent-row"><dt>Аренда · <span id="stay-duration">до&nbsp;10, с&nbsp;ночёвкой</span></dt><dd id="rate-rent">$1&nbsp;000</dd></div>
-        <div><dt>Уборка</dt><dd>$250</dd></div>
-        <div><dt>Бронь · входит в&nbsp;аренду</dt><dd id="rate-hold">$500</dd></div>
-      </dl>
-      <p class="note estimate-note" id="rate-big" hidden>Больше 10&nbsp;человек&nbsp;— цену обсудим отдельно.</p>
-      <p class="note estimate-note" id="rate-bonus" hidden>Бонус от&nbsp;трёх ночей: можно кататься на&nbsp;своей технике, охотиться и&nbsp;гулять по&nbsp;всей земле, 168&nbsp;акров. Земля общая, мы тоже ею пользуемся.</p>
-      <!-- three ways to book, each says how (V, 2026-11-09); WhatsApp glyph: Simple Icons, CC0 -->
-      <div class="book-ways">
-        <button class="button primary submit" type="submit"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Забронировать через WhatsApp</button>
-        <button class="button black submit phone-only" type="submit" data-via="sms"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>Забронировать через SMS</button>
-        <a class="button black" href="tel:+19169075365"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"/></svg><span>Забронировать по&nbsp;телефону: <span class="nowrap">916-907-5365</span></span></a>
-      </div>
-      <p class="note">На&nbsp;сайте ничего не&nbsp;списывается.</p>
-      <div id="request-result" hidden tabindex="-1" aria-live="polite">
-        <h3 id="result-title"></h3>
-        <p id="result-text"></p>
-        <div class="ways">
-          <div class="actions">
-            <a class="button primary" id="wa-link" href="https://wa.me/19169075365" target="_blank" rel="noopener">Открыть WhatsApp</a>
-            <a class="button black phone-only" id="sms-link" href="sms:+19169075365">Отправить SMS</a>
-            <a class="button black phone-only" href="tel:+19169075365">Позвонить</a>
-            <button class="button black desk-only" id="qr-button" type="button" aria-expanded="false" aria-controls="qr-panel">QR-код для телефона</button>
-            <button class="button black desk-only" id="request-copy" type="button">Скопировать заявку</button>
-          </div>
-          <div id="qr-panel" hidden>
-            <p>Наведите камеру телефона на&nbsp;код&nbsp;— откроется WhatsApp с&nbsp;заявкой.</p>
-            <div class="wa-qr" id="wa-qr"></div>
-          </div>
-          <p class="desk-only">Нет WhatsApp? Позвоните или пришлите SMS на&nbsp;<span class="nowrap">916-907-5365</span>, скопированную заявку можно вставить в&nbsp;сообщение.</p>
-        </div>
-      </div>
-    </form>
-    <div class="contact-side">
-      <div class="contact-info booking-steps">
-        <h3>Как проходит бронь</h3>
-        <dl>
-          <div><dt>Сейчас</dt><dd>Выбираете даты, открывается WhatsApp с&nbsp;заявкой, вы&nbsp;её&nbsp;отправляете.</dd></div>
-          <div><dt>В&nbsp;течение суток</dt><dd>Подтверждаем даты в&nbsp;том&nbsp;же чате. После этого переведите бронь, $250 за&nbsp;день или $500 за&nbsp;сутки, через Zelle на&nbsp;<span class="pay-to">equipmentleasellc@<wbr>gmail.com</span>, получатель&nbsp;— Equipment&nbsp;Lease&nbsp;LLC. Даты ваши, когда она придёт, до&nbsp;этого их может забронировать кто-то другой.</dd></div>
-          <div><dt>За&nbsp;три дня до&nbsp;приезда</dt><dd>Оплачиваете остаток аренды, уборку $250 и&nbsp;security deposit через Zelle на&nbsp;ту&nbsp;же почту. Если к&nbsp;этому дню оплаты нет, даты освобождаются, а&nbsp;бронь не&nbsp;возвращается.</dd></div>
-          <div><dt>После выезда</dt><dd>Возвращаем security deposit в&nbsp;течение 7&nbsp;дней. Если что‑то сломано, вычтем из&nbsp;него ремонт.</dd></div>
-          <div><dt>Если передумали</dt><dd>Отменили за&nbsp;три дня до&nbsp;приезда или раньше&nbsp;— бронь вернём целиком. Отменили позже&nbsp;— она не&nbsp;возвращается.</dd></div>
-        </dl>
-      </div>
-      <div class="contact-info">
-        <h3>Позвонить или написать</h3>
-        <p>Звоните или пишите в&nbsp;WhatsApp на&nbsp;<a class="nowrap" href="tel:+19169075365">916-907-5365</a>. Отвечаем про даты и&nbsp;на&nbsp;любые вопросы, можно по&#8209;русски.</p>
-        <div class="actions">
-          <a class="button black" href="tel:+19169075365">Позвонить</a>
-          <a class="button black" href="https://wa.me/19169075365" target="_blank" rel="noopener">Написать в&nbsp;WhatsApp</a>
-        </div>
-      </div>
-    </div>
+<div class="contact-info questions" id="questions">
+  <h3>Бронирование и&nbsp;вопросы</h3>
+  <p>Звоните или пишите в&nbsp;WhatsApp на&nbsp;<a class="nowrap" href="tel:+19169075365">916-907-5365</a>. Отвечаем про даты и&nbsp;на&nbsp;любые вопросы, можно по&#8209;русски.</p>
+  <div class="actions">
+    <a class="button primary" href="#request">Забронировать</a>
+    <a class="button black" href="tel:+19169075365">Позвонить</a>
+    <a class="button black" href="https://wa.me/19169075365" target="_blank" rel="noopener">Задать вопрос в&nbsp;WhatsApp</a>
   </div>
-</section>
-
+</div>
 </main>
 
 <footer>
@@ -677,12 +746,12 @@ fbq('track', 'PageView');
     <p>Exit&nbsp;168 · Rainbow Road · Округ Плейсер, Калифорния</p>
     <p><a href="tel:+19169075365">916-907-5365</a> <a href="https://wa.me/19169075365" target="_blank" rel="noopener">WhatsApp</a> <a href="https://t.me/+cDmJ7kcQvQFmZTUx" target="_blank" rel="noopener">Telegram</a> <a href="https://www.facebook.com/clubexit168">Facebook</a></p>
   </div>
-  <div class="copyright">© 2026&nbsp;Exit&nbsp;168 · Иллюстрации по&nbsp;мотивам этого участка: <span class="wide-only">первый кадр, </span>вид сверху (летом и&nbsp;зимой), печь с&nbsp;огнём и&nbsp;картинки к&nbsp;занятиям, от&nbsp;проката до&nbsp;кемпинга. Все остальные фотографии сняты на&nbsp;Exit&nbsp;168. Посещения сайта считают Яндекс Метрика и&nbsp;Google Аналитика, а&nbsp;Google и&nbsp;Meta показывают нашу рекламу тем, кто здесь был. <a class="nowrap" href="privacy/">Политика конфиденциальности</a></div>
+  <div class="copyright">© 2026&nbsp;Exit&nbsp;168 · Иллюстрации по&nbsp;мотивам этого участка: <span class="wide-only">первый кадр, </span>обложка видео, вид сверху (летом и&nbsp;зимой), печь с&nbsp;огнём, снег на&nbsp;фото трёх снегоходов и&nbsp;картинки к&nbsp;занятиям, от&nbsp;проката до&nbsp;кемпинга. Все остальные фотографии сняты на&nbsp;Exit&nbsp;168. Посещения сайта считают Яндекс Метрика и&nbsp;Google Аналитика, а&nbsp;Google и&nbsp;Meta показывают нашу рекламу тем, кто здесь был. <a class="nowrap" href="privacy/">Политика конфиденциальности</a></div>
 </footer>
 
 <div class="sticky-cta" id="sticky-cta" hidden>
   <span>$500&nbsp;день · $1&nbsp;000 с&nbsp;ночёвкой · плюс уборка $250</span>
-  <a class="button primary" href="#request">Забронировать</a>
+  <a class="button primary" href="#request">Проверить даты</a>
 </div>
 
 <dialog id="photo-dialog" aria-label="Фотографии Exit 168">
@@ -698,6 +767,6 @@ fbq('track', 'PageView');
   </div>
 </dialog>
 
-<script src="../script.js"></script>
+<script src="../script.js?v=20261220"></script>
 </body>
 </html>

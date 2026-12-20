@@ -25,7 +25,7 @@ try{var l=localStorage.getItem('lang')||(navigator.languages&&navigator.language
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%230f2321'/%3E%3Cpath d='m20 5-10 14h6l-7 10h9v6h4v-6h9l-7-10h6Z' fill='none' stroke='%23efe7d2' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preload" as="font" href="assets/forum-latin.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="assets/satoshi-light.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261220">
 <script>document.documentElement.classList.add('js')</script>
 <script>
 // counters run on the live site only, and never in our own browsers: ?notrack switches them off
@@ -147,8 +147,8 @@ fbq('track', 'PageView');
     <a href="#place">The place</a>
     <a href="#banya">Sauna</a>
     <a href="#rates">Rates</a>
-    <a href="#route">How it works</a>
     <a href="#winter">Winter</a>
+    <a href="#route">How it works</a>
     <a href="#where">Location</a>
     <a href="#faq">FAQ</a>
   </nav>
@@ -160,8 +160,8 @@ fbq('track', 'PageView');
     <a href="#place">The place</a>
     <a href="#banya">Sauna</a>
     <a href="#rates">Rates</a>
-    <a href="#route">How it works</a>
     <a href="#winter">Winter</a>
+    <a href="#route">How it works</a>
     <a href="#where">Location</a>
     <a href="#faq">FAQ</a>
     <a href="#request">Check dates</a>
@@ -184,7 +184,7 @@ fbq('track', 'PageView');
   </picture>
   <div class="hero-content">
     <h1><span>Cabin and sauna</span> <span>on the South Yuba River</span> <span>just for your group</span></h1>
-    <p class="hero-where">I-80, Exit 168, in the Sierra <span class="nowrap">1 hr 25 min from Sacramento</span></p>
+    <p class="hero-where">I-80, Exit 168, in the Sierra. <span class="nowrap">1 hr 25 min from Sacramento.</span></p>
     <p class="hero-sub">$500 day use or $1,000 a night, plus a $250 cleaning fee. <span class="nowrap">Groups of up to 10.</span></p>
     <div class="actions">
       <a class="button primary" href="#request">Check dates</a>
@@ -215,6 +215,15 @@ fbq('track', 'PageView');
 <section id="deal" class="deal">
   <h2>No staff on site <br>No quiet hours <br>No neighbors nearby</h2>
   <p>Nobody lives here, and nobody meets you on arrival. Your booking covers the cabin, the sauna, the grounds around them, the riverfront by the clearing with the swimming hole below the sauna deck, and the road and parking. The cabin and sauna are only for your group. The rest of the 168 acres isn&#x27;t part of a normal booking. We may use it or let others use it while you&#x27;re here, say for a wedding, and you&#x27;d share the gate and road. Music is fine. There are no neighbors nearby, so nobody will come to complain.</p>
+</section>
+
+<section id="visit" class="band" aria-labelledby="visit-title">
+  <picture><source type="image/avif" srcset="assets/img/estate-winter-800.avif 800w, assets/img/estate-winter-1536.avif 1536w" sizes="(max-width: 900px) 100vw, 800px"><img src="assets/img/estate-winter-800.webp" srcset="assets/img/estate-winter-800.webp 800w, assets/img/estate-winter-1536.webp 1536w" sizes="(max-width: 900px) 100vw, 800px" width="1536" height="1024" loading="lazy" alt="Illustration of the cabin and river in winter, seen from above."></picture>
+  <div>
+    <h2 id="visit-title">Come take a look</h2>
+    <p>Want to see the cabin and sauna before you book? Our property manager, Andrey, will show you around and answer your questions. He’s usually here on weekends. Visits are free, with no obligation to book.</p>
+  </div>
+  <a class="button black" href="https://wa.me/19169075365" target="_blank" rel="noopener"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Arrange a visit with Andrey</a>
 </section>
 
 <section id="banya" class="ritual">
@@ -296,7 +305,7 @@ fbq('track', 'PageView');
       <div><strong>+$250</strong><span>Cleaning fee</span></div>
       <div class="offer-who">
         <span id="offer-who">How many of you</span>
-        <div class="offer-step" role="group" aria-labelledby="offer-who">
+        <div class="offer-step" role="group" aria-labelledby="offer-who" data-for="guests">
           <button type="button" data-step="-1" aria-label="Fewer people"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
           <output aria-live="polite">10</output>
           <button type="button" data-step="1" aria-label="More people"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
@@ -318,8 +327,166 @@ fbq('track', 'PageView');
     </ul>
     <div class="actions">
       <a class="button primary" href="#request">Check dates</a>
-      <a class="button black" href="https://wa.me/19169075365" target="_blank" rel="noopener">Message us on WhatsApp</a>
+      <a class="button black" href="https://wa.me/19169075365" target="_blank" rel="noopener">Ask us on WhatsApp</a>
     </div>
+  </div>
+</section>
+
+<section id="winter">
+  <header class="section-head">
+    <h2>Winter snow can bury the cabin to the roof</h2>
+  </header>
+  <div class="winter-grid strip">
+    <button class="photo" data-photo="winter-night" aria-label="View photo: Winter night at the cabin">
+      <picture><source media="(max-width: 600px)" type="image/avif" srcset="assets/img/winter-night-800.avif"><source media="(max-width: 600px)" srcset="assets/img/winter-night-800.webp"><source type="image/avif" srcset="assets/img/winter-night-800.avif 800w, assets/img/winter-night-1350.avif 1350w" sizes="(max-width: 600px) 100vw, 42vw"><img src="assets/img/winter-night-800.webp" srcset="assets/img/winter-night-800.webp 800w, assets/img/winter-night-1350.webp 1350w" sizes="(max-width: 600px) 100vw, 42vw" width="800" height="1067" alt="The cabin buried to the roof in snow at night, the pines lit up, stars overhead" loading="lazy"></picture>
+    </button>
+    <button class="photo" data-photo="winter-river" aria-label="View photo: The South Yuba in winter">
+      <picture><source media="(max-width: 600px)" type="image/avif" srcset="assets/img/winter-river-800.avif"><source media="(max-width: 600px)" srcset="assets/img/winter-river-800.webp"><source type="image/avif" srcset="assets/img/winter-river-800.avif 800w, assets/img/winter-river-1500.avif 1500w" sizes="(max-width: 600px) 50vw, 58vw"><img src="assets/img/winter-river-800.webp" srcset="assets/img/winter-river-800.webp 800w, assets/img/winter-river-1500.webp 1500w" sizes="(max-width: 600px) 50vw, 58vw" width="800" height="450" alt="The South Yuba running dark between snow-capped boulders under a blue sky" loading="lazy"></picture>
+    </button>
+    <button class="photo" data-photo="winter-cabin" aria-label="View photo: Snowmobile track to the cabin">
+      <picture><source media="(max-width: 600px)" type="image/avif" srcset="assets/img/winter-cabin-800.avif"><source media="(max-width: 600px)" srcset="assets/img/winter-cabin-800.webp"><source type="image/avif" srcset="assets/img/winter-cabin-800.avif 800w, assets/img/winter-cabin-1600.avif 1600w" sizes="(max-width: 600px) 50vw, 58vw"><img src="assets/img/winter-cabin-800.webp" srcset="assets/img/winter-cabin-800.webp 800w, assets/img/winter-cabin-1600.webp 1600w" sizes="(max-width: 600px) 50vw, 58vw" width="800" height="600" alt="The cabin almost buried in snow, with a snowmobile track leading to it" loading="lazy"></picture>
+      <span class="photo-label">Snowmobile track</span>
+    </button>
+    <button class="photo" data-photo="winter-trench" aria-label="View photo: The path dug to the door">
+      <picture><source media="(max-width: 600px)" type="image/avif" srcset="assets/img/winter-trench-800.avif"><source media="(max-width: 600px)" srcset="assets/img/winter-trench-800.webp"><source type="image/avif" srcset="assets/img/winter-trench-800.avif 800w, assets/img/winter-trench-941.avif 941w" sizes="(max-width: 600px) 50vw, 42vw"><img src="assets/img/winter-trench-800.webp" srcset="assets/img/winter-trench-800.webp 800w, assets/img/winter-trench-941.webp 941w" sizes="(max-width: 600px) 50vw, 42vw" width="800" height="1422" alt="A path dug through head-high snow to the cabin door" loading="lazy"></picture>
+      <span class="photo-label">Path dug to the door</span>
+    </button>
+    <button class="photo" data-photo="winter-mountain" aria-label="View photo: The river below a snowy ridge">
+      <picture><source media="(max-width: 600px)" type="image/avif" srcset="assets/img/winter-mountain-800.avif"><source media="(max-width: 600px)" srcset="assets/img/winter-mountain-800.webp"><source type="image/avif" srcset="assets/img/winter-mountain-800.avif 800w, assets/img/winter-mountain-1600.avif 1600w" sizes="(max-width: 600px) 50vw, 58vw"><img src="assets/img/winter-mountain-800.webp" srcset="assets/img/winter-mountain-800.webp 800w, assets/img/winter-mountain-1600.webp 1600w" sizes="(max-width: 600px) 50vw, 58vw" width="800" height="450" alt="The river below a snowy ridge" loading="lazy"></picture>
+    </button>
+  </div>
+</section>
+
+<!-- In summer this block and its row in the form become the quads (V, 20 December 2026). -->
+<section id="snowmobiles" aria-labelledby="sled-title">
+  <header class="sled-head">
+    <h2 id="sled-title">Snowmobile rentals</h2>
+    <p>Rent up to three Ski-Doo snowmobiles by the day, with the cabin and sauna or on their own. Ride on level ground around the property and stay out of deep snow.</p>
+  </header>
+  <div class="sled-photos">
+    <picture><source type="image/avif" srcset="assets/img/ski-doo-800.avif 800w, assets/img/ski-doo-1200.avif 1200w" sizes="(max-width: 900px) 100vw, 700px"><img src="assets/img/ski-doo-800.webp" srcset="assets/img/ski-doo-800.webp 800w, assets/img/ski-doo-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 700px" width="1200" height="900" loading="lazy" alt="Our three Ski-Doo snowmobiles"></picture>
+    <picture><source type="image/avif" srcset="assets/img/winter-snowmobile-800.avif 800w, assets/img/winter-snowmobile-1440.avif 1440w" sizes="(max-width: 900px) 100vw, 660px"><img src="assets/img/winter-snowmobile-800.webp" width="1440" height="1080" loading="lazy" alt="View from our snowmobile: a packed track through the snow into the pines"></picture>
+  </div>
+  <div class="sled-copy">
+    <dl class="sled-prices">
+      <div><dd>$500</dd><dt>Per snowmobile per day</dt></div>
+      <div><dd>$1,350</dd><dt>All three for a day</dt></div>
+    </dl>
+    <ul>
+      <li>Helmets are included</li>
+      <li>$500 refundable deposit for each snowmobile</li>
+      <li>Bring your own insurance or get ours, $50 per day per snowmobile</li>
+      <li>Andrey will confirm availability for your date</li>
+    </ul>
+    <a class="button black" id="add-sled" href="#request"><svg class="icon" viewBox="0 0 36 24" aria-hidden="true"><path d="M5 15.5h11.5a2.75 2.75 0 0 1 0 5.5H5a2.75 2.75 0 0 1 0-5.5ZM3 12.6c.6-2.2 1.8-3.1 3.6-3.1h7.2l3.4 2.2 3.3-3.2 7.2 2.3c1.8.6 2.6 1.6 2.4 3.2l-.2 1.5H20M3 12.6l1.6 2.9M20.5 8.5 18.6 3l6.2 6.8M14.2 5.7l3.2.7 1.2 3.9M25.5 15.5l1.6 5.5M20.5 21h10.6c1.6 0 2.7-.8 2.9-2.6"/></svg><span>Add a snowmobile</span></a>
+  </div>
+</section>
+
+<section id="request">
+  <header class="section-head">
+    <h2>Check dates</h2>
+  </header>
+  <div class="contact-panels">
+    <form id="request-form" novalidate data-api="https://exit168-booking.exit168.workers.dev">
+      <fieldset id="stay-choice">
+        <legend>What are you booking?</legend>
+        <div class="rate-options">
+          <label><input type="radio" name="stay" value="overnight" required><span><b>Cabin and sauna, overnight</b><small>$1,000<i>per night</i></small><em>Noon to 10 a.m.</em></span></label>
+          <label><input type="radio" name="stay" value="day" required><span><b>Cabin and sauna, day use</b><small>$500<i>per day</i></small><em>Noon to 9 p.m.</em></span></label>
+          <label><input type="radio" name="stay" value="sled" required><span><b>Snowmobiles only</b><small>$500<i>per day</i></small><em>No cabin or sauna</em></span></label>
+        </div>
+      </fieldset>
+      <div class="calendar" id="calendar" hidden>
+        <p class="cal-label">Choose one date for one day or night. For longer stays, select the first and last rental days.</p>
+        <div class="cal-head">
+          <button type="button" class="cal-prev" aria-label="Previous month"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+          <p class="cal-title" aria-live="polite"></p>
+          <button type="button" class="cal-next" aria-label="Next month"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <div class="cal-grid"></div>
+        <ul class="cal-legend"><li class="free">Open</li><li class="busy">Booked</li><li><button class="cal-clear" type="button" hidden>Clear dates</button></li></ul>
+        <p class="cal-status" id="cal-status" aria-live="polite"></p>
+      </div>
+      <p class="manual-note" hidden>The calendar didn’t load. Enter your dates and we’ll check them by message.</p>
+      <div class="form-row">
+        <label id="date-field">Pick a date<input type="date" name="date" required></label>
+        <label id="nights-field" hidden><span>Nights</span><select name="nights"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+      </div>
+      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="add-row" id="group-row">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.2a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8ZM2.6 19.6c0-3.4 2.8-5.6 6.4-5.6s6.4 2.2 6.4 5.6M15.6 4.8a3.4 3.4 0 0 1 0 6M18 14.6c2.1.8 3.4 2.6 3.4 5"/></svg>
+        <span id="guests-label">Group size, <small>kids included</small></span>
+        <div class="offer-step" role="group" aria-labelledby="guests-label" data-for="guests">
+          <button type="button" data-step="-1" aria-label="Fewer people"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+          <output aria-live="polite">up&nbsp;to&nbsp;10</output>
+          <button type="button" data-step="1" aria-label="More people"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+        </div>
+        <input type="hidden" name="guests">
+      </div>
+      <div id="sleds">
+        <div class="add-row">
+          <svg class="icon" viewBox="0 0 36 24" aria-hidden="true"><path d="M5 15.5h11.5a2.75 2.75 0 0 1 0 5.5H5a2.75 2.75 0 0 1 0-5.5ZM3 12.6c.6-2.2 1.8-3.1 3.6-3.1h7.2l3.4 2.2 3.3-3.2 7.2 2.3c1.8.6 2.6 1.6 2.4 3.2l-.2 1.5H20M3 12.6l1.6 2.9M20.5 8.5 18.6 3l6.2 6.8M14.2 5.7l3.2.7 1.2 3.9M25.5 15.5l1.6 5.5M20.5 21h10.6c1.6 0 2.7-.8 2.9-2.6"/></svg>
+          <span id="sleds-label">Snowmobiles <small>$500 per day, all&nbsp;three&nbsp;$1,350</small></span>
+          <div class="offer-step" role="group" aria-labelledby="sleds-label" data-for="sleds">
+          <button type="button" data-step="-1" aria-label="Remove a snowmobile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+          <output aria-live="polite">0</output>
+          <button type="button" data-step="1" aria-label="Add a snowmobile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+        </div>
+          <input type="hidden" id="sled-count" value="0">
+        </div>
+        <label class="group-size" hidden>Ride date<select id="ride-day"></select></label>
+        <p class="note" id="sled-terms" hidden>Refundable deposit <span id="sled-deposit"></span>. Bring your own insurance or pay $50 per snowmobile per day. We’ll confirm availability in the chat.</p>
+      </div>
+      <div id="quote" hidden>
+        <dl class="estimate">
+          <div id="rent-row"><dt>Rental · <span id="stay-duration"></span></dt><dd id="rate-rent"></dd></div>
+          <div id="cleaning-row"><dt>One-time cleaning fee</dt><dd>$250</dd></div>
+          <div id="sled-row" hidden><dt id="sled-label">Snowmobiles for one day</dt><dd id="rate-sled"></dd></div>
+        </dl>
+        <p id="rate-big" hidden>For groups over 10, we’ll confirm the rate in chat.</p>
+        <p class="payment" id="hold-note">Once confirmed, pay <b id="rate-hold"></b> to book. That counts toward your rental.</p>
+        <details class="extra"><summary>Add a note</summary>
+          <label>Note for the host<textarea name="notes" class="ym-disable-keys" maxlength="850" rows="3" placeholder="Retreat, fishing, dirt bikes, camping, dog, kids, birthday, or just a question"></textarea></label>
+        </details>
+        <div class="book-ways">
+          <button class="button primary submit" type="submit"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Book now</button>
+          <button class="button black submit phone-only" type="submit" data-via="sms"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>Text us</button>
+          <a class="button black" href="tel:+19169075365"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"/></svg>Call us</a>
+        </div>
+        <p class="note">Tap Send in the app. We’ll reply within 24 hours. No payment is taken here.</p>
+        <p class="note estimate-note" id="rate-bonus" hidden>3+ nights bonus: explore all 168 acres, ride your own off-road vehicles and hunt. It&#x27;s shared land, and we use it too.</p>
+      </div>
+      <p class="ask"><a href="https://wa.me/19169075365" target="_blank" rel="noopener">Ask a question without dates</a> · <a href="tel:+19169075365">Call us</a></p>
+      <div id="request-result" hidden tabindex="-1" aria-live="polite">
+        <h3 id="result-title"></h3>
+        <p id="result-text"></p>
+        <div class="ways">
+          <div class="actions">
+            <a class="button primary" id="wa-link" href="https://wa.me/19169075365" target="_blank" rel="noopener">Open WhatsApp</a>
+            <a class="button black phone-only" id="sms-link" href="sms:+19169075365">Text us</a>
+            <a class="button black phone-only" href="tel:+19169075365">Call us</a>
+            <button class="button black desk-only" id="qr-button" type="button" aria-expanded="false" aria-controls="qr-panel">Show QR code</button>
+            <button class="button black desk-only" id="request-copy" type="button">Copy request</button>
+          </div>
+          <div id="qr-panel" hidden>
+            <p>Point your phone&#x27;s camera at the code. WhatsApp opens with your request written out.</p>
+            <div class="wa-qr" id="wa-qr"></div>
+          </div>
+          <p class="desk-only">No WhatsApp? Call or text <span class="nowrap">916-907-5365</span> and paste the request you copied.</p>
+        </div>
+      </div>
+    </form>
+    <details class="contact-info booking-steps">
+      <summary><span><b>How booking works</b><small>Payment, cancellation and refunds</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+      <dl>
+        <div><dt>Now</dt><dd>Choose your dates and send the prepared message by WhatsApp or text. You can also call 916-907-5365.</dd></div>
+        <div><dt>Within 24 hours</dt><dd>We confirm your dates in the same chat. Then you send the booking payment, $250 for day use or $500 overnight, by Zelle to <span class="pay-to">equipmentleasellc@<wbr>gmail.com</span> (the recipient shows as Equipment&nbsp;Lease&nbsp;LLC) and sign the rental agreement online; only the person booking has to sign. The dates are yours once the booking payment arrives, and until then someone else can still book them.</dd></div>
+        <div><dt>3 days before check-in</dt><dd>You pay the rest of the rental, the $250 cleaning fee and the security deposit by Zelle to the same email. If that isn&#x27;t paid by then, the booking is canceled and the booking payment is not returned.</dd></div>
+        <div><dt>After your stay</dt><dd>We send the security deposit back within 7 days of check-out, minus the cost of anything broken or lost and any extra cleaning needed. If we deduct anything, we show you photos or receipts.</dd></div>
+        <div><dt>If you need to cancel</dt><dd>Cancel 3 or more days before check-in and the booking payment is returned in full. Cancel later than that and it is not returned, but as long as you cancel before check-in, we refund anything else you&#x27;ve already paid. One exception, required by California law: if you booked 72 hours or more before check-in, you can cancel within 24 hours of our confirmation and get everything back.</dd></div>
+        <div><dt>If we can&#x27;t host you</dt><dd>If we cancel, or the cabin or sauna can&#x27;t be used through no fault of your own, you get new dates or your money back.</dd></div>
+      </dl>
+    </details>
   </div>
 </section>
 
@@ -349,34 +516,9 @@ fbq('track', 'PageView');
   <div class="actions section-cta"><a class="button primary" href="#request">Check dates</a></div>
 </section>
 
-<section id="winter">
-  <header class="section-head">
-    <h2>Winter snow can bury the cabin to the roof</h2>
-  </header>
-  <div class="winter-grid">
-    <button class="photo" data-photo="winter-night" aria-label="View photo: Winter night at the cabin">
-      <picture><source media="(max-width: 600px)" type="image/avif" srcset="assets/img/winter-night-800.avif"><source media="(max-width: 600px)" srcset="assets/img/winter-night-800.webp"><source type="image/avif" srcset="assets/img/winter-night-800.avif 800w, assets/img/winter-night-1350.avif 1350w" sizes="(max-width: 600px) 100vw, 42vw"><img src="assets/img/winter-night-800.webp" srcset="assets/img/winter-night-800.webp 800w, assets/img/winter-night-1350.webp 1350w" sizes="(max-width: 600px) 100vw, 42vw" width="800" height="1067" alt="The cabin buried to the roof in snow at night, the pines lit up, stars overhead" loading="lazy"></picture>
-    </button>
-    <button class="photo" data-photo="winter-river" aria-label="View photo: The South Yuba in winter">
-      <picture><source media="(max-width: 600px)" type="image/avif" srcset="assets/img/winter-river-800.avif"><source media="(max-width: 600px)" srcset="assets/img/winter-river-800.webp"><source type="image/avif" srcset="assets/img/winter-river-800.avif 800w, assets/img/winter-river-1500.avif 1500w" sizes="(max-width: 600px) 50vw, 58vw"><img src="assets/img/winter-river-800.webp" srcset="assets/img/winter-river-800.webp 800w, assets/img/winter-river-1500.webp 1500w" sizes="(max-width: 600px) 50vw, 58vw" width="800" height="450" alt="The South Yuba running dark between snow-capped boulders under a blue sky" loading="lazy"></picture>
-    </button>
-    <button class="photo" data-photo="winter-cabin" aria-label="View photo: Snowmobile track to the cabin">
-      <picture><source media="(max-width: 600px)" type="image/avif" srcset="assets/img/winter-cabin-800.avif"><source media="(max-width: 600px)" srcset="assets/img/winter-cabin-800.webp"><source type="image/avif" srcset="assets/img/winter-cabin-800.avif 800w, assets/img/winter-cabin-1600.avif 1600w" sizes="(max-width: 600px) 50vw, 58vw"><img src="assets/img/winter-cabin-800.webp" srcset="assets/img/winter-cabin-800.webp 800w, assets/img/winter-cabin-1600.webp 1600w" sizes="(max-width: 600px) 50vw, 58vw" width="800" height="600" alt="The cabin almost buried in snow, with a snowmobile track leading to it" loading="lazy"></picture>
-      <span class="photo-label">Snowmobile track</span>
-    </button>
-    <button class="photo" data-photo="winter-trench" aria-label="View photo: The path dug to the door">
-      <picture><source media="(max-width: 600px)" type="image/avif" srcset="assets/img/winter-trench-800.avif"><source media="(max-width: 600px)" srcset="assets/img/winter-trench-800.webp"><source type="image/avif" srcset="assets/img/winter-trench-800.avif 800w, assets/img/winter-trench-941.avif 941w" sizes="(max-width: 600px) 50vw, 42vw"><img src="assets/img/winter-trench-800.webp" srcset="assets/img/winter-trench-800.webp 800w, assets/img/winter-trench-941.webp 941w" sizes="(max-width: 600px) 50vw, 42vw" width="800" height="1422" alt="A path dug through head-high snow to the cabin door" loading="lazy"></picture>
-      <span class="photo-label">Path dug to the door</span>
-    </button>
-    <button class="photo" data-photo="winter-mountain" aria-label="View photo: The river below a snowy ridge">
-      <picture><source media="(max-width: 600px)" type="image/avif" srcset="assets/img/winter-mountain-800.avif"><source media="(max-width: 600px)" srcset="assets/img/winter-mountain-800.webp"><source type="image/avif" srcset="assets/img/winter-mountain-800.avif 800w, assets/img/winter-mountain-1600.avif 1600w" sizes="(max-width: 600px) 50vw, 58vw"><img src="assets/img/winter-mountain-800.webp" srcset="assets/img/winter-mountain-800.webp 800w, assets/img/winter-mountain-1600.webp 1600w" sizes="(max-width: 600px) 50vw, 58vw" width="800" height="450" alt="The river below a snowy ridge" loading="lazy"></picture>
-    </button>
-  </div>
-</section>
-
 <section id="where">
   <header class="section-head">
-    <h2>I-80, Exit 168 <br>The sign says Rainbow Road</h2>
+    <h2>I-80, Exit 168. <br>The sign says Rainbow Road.</h2>
     <p class="subtitle">In the Sierra between Cisco Grove and Kingvale, about 10 miles west of Donner Summit. Placer County.</p>
   </header>
   <figure class="map">
@@ -488,7 +630,7 @@ fbq('track', 'PageView');
       <div class="nature-slides">
         <div class="nature-slide is-current" id="nature-rentals">
           <h3>Rent a snowmobile or quad</h3>
-          <p>We rent snowmobiles and quads (ATVs) for $500 per machine per day, with any stay, even day use. You need insurance that covers riding, your own or through us (ask us about it). The rider signs a liability waiver, wears a helmet and rides where we show you. You pay for any damage or loss.</p>
+          <p>We rent snowmobiles and quads (ATVs) for $500 per machine per day, with any stay, even day use. Snowmobiles can also be booked on their own. You need insurance that covers riding, your own or through us (ask us about it). The rider signs a liability waiver, wears a helmet and rides where we show you. You pay for any damage or loss.</p>
         </div>
         <div class="nature-slide" id="nature-retreat">
           <h3>Yoga and retreats</h3>
@@ -576,94 +718,15 @@ fbq('track', 'PageView');
   </div>
 </section>
 
-<section id="request">
-  <header class="section-head">
-    <h2>Book your dates</h2>
-  </header>
-  <div class="contact-panels">
-    <form id="request-form" novalidate data-api="https://exit168-booking.exit168.workers.dev">
-      <fieldset>
-        <legend>Type of stay</legend>
-        <div class="rate-options">
-          <label><input type="radio" name="stay" value="overnight" checked><span>Overnight <strong>$1,000 + $250 cleaning</strong></span></label>
-          <label><input type="radio" name="stay" value="day"><span>Day use <strong>$500 + $250 cleaning</strong></span></label>
-        </div>
-      </fieldset>
-      <div class="calendar" id="calendar" hidden>
-        <p class="cal-label">Check-in and check-out</p>
-        <div class="cal-head">
-          <button type="button" class="cal-prev" aria-label="Previous month"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
-          <p class="cal-title" aria-live="polite"></p>
-          <button type="button" class="cal-next" aria-label="Next month"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-        </div>
-        <div class="cal-grid"></div>
-        <ul class="cal-legend"><li class="free">Open</li><li class="busy">Booked</li></ul>
-        <p class="cal-status" id="cal-status" aria-live="polite"></p>
-      </div>
-      <div class="form-row">
-        <label id="date-field">Pick a date<input type="date" name="date" required></label>
-        <label id="nights-field" hidden>Nights<select name="nights"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
-        <label>Group size, kids included<input type="number" name="guests" min="1" max="15" step="1" inputmode="numeric" placeholder="Rate covers up to 10"></label>
-      </div>
-      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <label>Notes <span>(optional)</span><textarea name="notes" maxlength="1000" rows="3" placeholder="Retreat, fishing, dirt bikes, camping, dog, kids, birthday, or just a question"></textarea></label>
-      <dl class="estimate">
-        <div id="rent-row"><dt>Rental · <span id="stay-duration">up to 10, overnight</span></dt><dd id="rate-rent">$1,000</dd></div>
-        <div><dt>Cleaning fee</dt><dd>$250</dd></div>
-        <div><dt>Booking payment · part of the rental</dt><dd id="rate-hold">$500</dd></div>
-      </dl>
-      <p class="note estimate-note" id="rate-big" hidden>More than 10 people? We&#x27;ll work out the price with you separately.</p>
-      <p class="note estimate-note" id="rate-bonus" hidden>3+ nights bonus: explore all 168 acres, ride your own off-road vehicles and hunt. It&#x27;s shared land, and we use it too.</p>
-      <!-- three ways to book, each says how (V, 2026-11-09); WhatsApp glyph: Simple Icons, CC0 -->
-      <div class="book-ways">
-        <button class="button primary submit" type="submit"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Book on WhatsApp</button>
-        <button class="button black submit phone-only" type="submit" data-via="sms"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>Book by text</button>
-        <a class="button black" href="tel:+19169075365"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"/></svg><span>Book by phone <span class="nowrap">916-907-5365</span></span></a>
-      </div>
-      <p class="note">Nothing is charged on this site.</p>
-      <div id="request-result" hidden tabindex="-1" aria-live="polite">
-        <h3 id="result-title"></h3>
-        <p id="result-text"></p>
-        <div class="ways">
-          <div class="actions">
-            <a class="button primary" id="wa-link" href="https://wa.me/19169075365" target="_blank" rel="noopener">Open WhatsApp</a>
-            <a class="button black phone-only" id="sms-link" href="sms:+19169075365">Text us</a>
-            <a class="button black phone-only" href="tel:+19169075365">Call us</a>
-            <button class="button black desk-only" id="qr-button" type="button" aria-expanded="false" aria-controls="qr-panel">Show QR code</button>
-            <button class="button black desk-only" id="request-copy" type="button">Copy request</button>
-          </div>
-          <div id="qr-panel" hidden>
-            <p>Point your phone&#x27;s camera at the code. WhatsApp opens with your request written out.</p>
-            <div class="wa-qr" id="wa-qr"></div>
-          </div>
-          <p class="desk-only">No WhatsApp? Call or text <span class="nowrap">916-907-5365</span> and paste the request you copied.</p>
-        </div>
-      </div>
-    </form>
-    <div class="contact-side">
-      <div class="contact-info booking-steps">
-        <h3>How booking works</h3>
-        <dl>
-          <div><dt>Now</dt><dd>Pick your dates and group size, then tap Book on WhatsApp. WhatsApp opens with your request already written. Hit Send. You can also book by text or call 916-907-5365.</dd></div>
-          <div><dt>Within 24 hours</dt><dd>We confirm your dates in the same chat. Then you send the booking payment, $250 for day use or $500 overnight, by Zelle to <span class="pay-to">equipmentleasellc@<wbr>gmail.com</span> (the recipient shows as Equipment&nbsp;Lease&nbsp;LLC) and sign the rental agreement online; only the person booking has to sign. The dates are yours once the booking payment arrives, and until then someone else can still book them.</dd></div>
-          <div><dt>3 days before check-in</dt><dd>You pay the rest of the rental, the $250 cleaning fee and the security deposit by Zelle to the same email. If that isn&#x27;t paid by then, the booking is canceled and the booking payment is not returned.</dd></div>
-          <div><dt>After your stay</dt><dd>We send the security deposit back within 7 days of check-out, minus the cost of anything broken or lost and any extra cleaning needed. If we deduct anything, we show you photos or receipts.</dd></div>
-          <div><dt>If you need to cancel</dt><dd>Cancel 3 or more days before check-in and the booking payment is returned in full. Cancel later than that and it is not returned, but as long as you cancel before check-in, we refund anything else you&#x27;ve already paid. One exception, required by California law: if you booked 72 hours or more before check-in, you can cancel within 24 hours of our confirmation and get everything back.</dd></div>
-          <div><dt>If we can&#x27;t host you</dt><dd>If we cancel, or the cabin or sauna can&#x27;t be used through no fault of your own, you get new dates or your money back.</dd></div>
-        </dl>
-      </div>
-      <div class="contact-info">
-        <h3>Call or message us</h3>
-        <p>Call, text or WhatsApp us at <a class="nowrap" href="tel:+19169075365">916-907-5365</a> about dates or anything else.</p>
-        <div class="actions">
-          <a class="button black" href="tel:+19169075365">Call us</a>
-          <a class="button black" href="https://wa.me/19169075365" target="_blank" rel="noopener">Message us on WhatsApp</a>
-        </div>
-      </div>
-    </div>
+<div class="contact-info questions" id="questions">
+  <h3>Bookings and questions</h3>
+  <p>Call, text or WhatsApp us at <a class="nowrap" href="tel:+19169075365">916-907-5365</a> about dates or anything else.</p>
+  <div class="actions">
+    <a class="button primary" href="#request">Book now</a>
+    <a class="button black" href="tel:+19169075365">Call us</a>
+    <a class="button black" href="https://wa.me/19169075365" target="_blank" rel="noopener">Ask us on WhatsApp</a>
   </div>
-</section>
-
+</div>
 </main>
 
 <footer>
@@ -672,7 +735,7 @@ fbq('track', 'PageView');
     <p>Exit&nbsp;168 · Rainbow Road · Placer County, California</p>
     <p><a href="tel:+19169075365">916-907-5365</a> <a href="https://wa.me/19169075365" target="_blank" rel="noopener">WhatsApp</a> <a href="https://www.facebook.com/clubexit168">Facebook</a></p>
   </div>
-  <div class="copyright">© 2026&nbsp;Exit&nbsp;168 · Illustrated from our own photos:  <span class="wide-only">the opening image, </span>the aerial views in summer and winter, the sauna stove, and the pictures for each thing to do, from rentals to camping. Every other photo was taken here at Exit 168. Google Analytics and Yandex Metrica count visits to this site, and Google and Meta show our ads to people who have been here. <a class="nowrap" href="privacy/">Privacy policy</a></div>
+  <div class="copyright">© 2026&nbsp;Exit&nbsp;168 · Illustrated from our own photos:  <span class="wide-only">the opening image, </span>the aerial views in summer and winter, the sauna stove, the snow in the photo of three snowmobiles, and the pictures for each thing to do, from rentals to camping. Every other photo was taken here at Exit 168. Google Analytics and Yandex Metrica count visits to this site, and Google and Meta show our ads to people who have been here. <a class="nowrap" href="privacy/">Privacy policy</a></div>
 </footer>
 
 <div class="sticky-cta" id="sticky-cta" hidden>
@@ -693,6 +756,6 @@ fbq('track', 'PageView');
   </div>
 </dialog>
 
-<script src="script.js"></script>
+<script src="script.js?v=20261220"></script>
 </body>
 </html>
