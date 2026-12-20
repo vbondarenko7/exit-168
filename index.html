@@ -25,7 +25,7 @@ try{var l=localStorage.getItem('lang')||(navigator.languages&&navigator.language
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%230f2321'/%3E%3Cpath d='m20 5-10 14h6l-7 10h9v6h4v-6h9l-7-10h6Z' fill='none' stroke='%23efe7d2' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preload" as="font" href="assets/forum-latin.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="assets/satoshi-light.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202612202">
+<link rel="stylesheet" href="style.css?v=202612203">
 <script>document.documentElement.classList.add('js')</script>
 <script>
 // counters run on the live site only, and never in our own browsers: ?notrack switches them off
@@ -494,24 +494,29 @@ fbq('track', 'PageView');
   <header class="section-head">
     <h2>How a stay works</h2>
   </header>
-  <div class="route-body">
-    <button class="photo route-photo" data-photo="gate" aria-label="View photo: The gate">
-      <picture><source media="(max-width: 600px)" type="image/avif" srcset="assets/img/gate-800.avif"><source media="(max-width: 600px)" srcset="assets/img/gate-800.webp"><source type="image/avif" srcset="assets/img/gate-800.avif 800w, assets/img/gate-1440.avif 1440w" sizes="(max-width: 900px) 100vw, 42vw"><img src="assets/img/gate-800.webp" srcset="assets/img/gate-800.webp 800w, assets/img/gate-1440.webp 1440w" sizes="(max-width: 900px) 100vw, 42vw" width="1440" height="1080" alt="Iron gates across a paved road, pines behind them" loading="lazy"></picture>
-    </button>
-    <ol class="route-steps">
-      <li><h3>Getting there</h3><p>Summer and fall, you drive right up to the cabin. The road is paved from the gate, no 4WD needed. In winter the road isn&#x27;t plowed. Park near the gate and we&#x27;ll take you to the cabin by snowmobile.</p></li>
-      <li><h3>When you arrive</h3><p>The cabin and sauna are clean and the firewood is stacked. You light the sauna stove and the living-room wood stove yourselves. Never leave a fire unattended. If anything is dirty or broken, send us a photo within the first hour.</p></li>
-      <li><h3>Before you leave</h3><p>Wash the dishes, sweep the cabin and the sauna, clean the grills and put the furniture back. Take all trash and leftover food with you.</p></li>
-      <li><h3>Check-out</h3><p>Check-out is at 10 a.m. Lock up and leave the key where we tell you. Your security deposit comes back within 7 days, minus the cost of anything broken or lost and any extra cleaning needed.</p></li>
+  <div class="guide">
+    <ol class="guide-steps">
+      <li class="guide-arrival">
+        <button class="photo" data-photo="gate" aria-label="View photo: The gate">
+          <picture><source media="(max-width: 600px)" type="image/avif" srcset="assets/img/gate-800.avif"><source media="(max-width: 600px)" srcset="assets/img/gate-800.webp"><source type="image/avif" srcset="assets/img/gate-800.avif 800w, assets/img/gate-1440.avif 1440w" sizes="(max-width: 900px) 165vw, 73vw"><img src="assets/img/gate-800.webp" srcset="assets/img/gate-800.webp 800w, assets/img/gate-1440.webp 1440w" sizes="(max-width: 900px) 165vw, 73vw" width="1440" height="1080" alt="Iron gates across a paved road, pines behind them" loading="lazy"></picture>
+        </button>
+        <h3>Getting there</h3>
+        <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 16.5H3.5v-3.1c0-.9.6-1.7 1.5-1.9l2.2-.5 2.2-3.3c.4-.6 1-.9 1.7-.9h3c.7 0 1.3.3 1.7.8l2.6 3.4 1.3.4c.8.2 1.3 1 1.3 1.8v3.3h-1.7M9.2 16.5h6M7.2 11h11M12.8 6.8V11M7.2 18.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17.2 18.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg><span><b>Summer and fall,</b> you drive right up to the cabin. The road is paved from the gate, no 4WD needed.</span></p>
+        <p><svg class="icon" viewBox="0 0 36 24" aria-hidden="true"><path d="M5 15.5h11.5a2.75 2.75 0 0 1 0 5.5H5a2.75 2.75 0 0 1 0-5.5ZM3 12.6c.6-2.2 1.8-3.1 3.6-3.1h7.2l3.4 2.2 3.3-3.2 7.2 2.3c1.8.6 2.6 1.6 2.4 3.2l-.2 1.5H20M3 12.6l1.6 2.9M20.5 8.5 18.6 3l6.2 6.8M14.2 5.7l3.2.7 1.2 3.9M25.5 15.5l1.6 5.5M20.5 21h10.6c1.6 0 2.7-.8 2.9-2.6"/></svg><span><b>In winter</b> the road isn&#x27;t plowed. Park near the gate and we&#x27;ll take you to the cabin by snowmobile.</span></p>
+      </li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13V19h-13ZM4 8.5h16M7.5 19v1.8M16.5 19v1.8M13.5 8.5V3.2h3v5.3M12 10.8c.3 1.6 2.4 2.3 2.4 4.1a2.4 2.4 0 0 1-4.8 0c0-.9.5-1.4 1-1.9.2.5.5.7.8.8-.1-1.2.1-2.2.6-3Z"/></svg><h3>When you arrive</h3><p>The cabin and sauna are clean and the firewood is stacked. You light the sauna stove and the living-room wood stove yourselves. Never leave a fire unattended. If anything is dirty or broken, send us a photo within the first hour.</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 13.5 10.5M10.5 9.5 14.5 13.5 9 20 4 15ZM6.5 17.5 9 15M5.5 14.5 7.5 12.5"/></svg><h3>Before you leave</h3><p>Wash the dishes, sweep the cabin and the sauna, clean the grills and put the furniture back. Take all trash and leftover food with you.</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM10.9 13.1 20 4M16.5 7.5 19 10M13.5 10.5 15.5 12.5"/></svg><h3>Check-out</h3><p>Check-out is at 10 a.m. Lock up and leave the key where we tell you. Your security deposit comes back within 7 days, minus the cost of anything broken or lost and any extra cleaning needed.</p></li>
     </ol>
-  </div>
-  <div class="pack">
-    <h3>What to bring</h3>
-    <dl>
-      <div><dt>Food and drinks</dt><dd>Bring everything for the group. The nearest big grocery store is in Truckee, 20 minutes away. Bears live here, so keep food and anything scented inside the cabin, and never leave food in the car overnight.</dd></div>
-      <div><dt>Sheets and towels</dt><dd>Bring your own sheets, bedding and towels for everyone in the group.</dd></div>
-      <div><dt>Drinking water</dt><dd>The tap water may not be safe to drink, so bring drinking water for the whole stay.</dd></div>
-    </dl>
+    <div class="pack">
+      <h3>What to bring</h3>
+      <ul>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v5a2.5 2.5 0 0 0 5 0v-5M7.5 3.5v17M16.5 13V3.5c-2 1.3-3 4-3 7.3V13h3ZM16.5 13v7.5"/></svg><h4>Food and drinks</h4><p>Bring everything for the group. The nearest big grocery store is in Truckee, 20 minutes away.</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h12.5v4.5H6a2.25 2.25 0 0 1 0-4.5ZM5.5 9.75H18.5v4.5H5.5a2.25 2.25 0 0 1 0-4.5ZM6 15H18.5v4.5H6A2.25 2.25 0 0 1 6 15ZM9 6.75h9.5M8.5 12h10M9 17.25h9.5"/></svg><h4>Sheets and towels</h4><p>Bring your own sheets, bedding and towels for everyone in the group.</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.5h4v2.8c0 1.2 2.5 2 2.5 4.5v8.2a1.5 1.5 0 0 1-1.5 1.5H9a1.5 1.5 0 0 1-1.5-1.5v-8.2c0-2.5 2.5-3.3 2.5-4.5ZM7.5 12.5h9M7.5 16.5h9"/></svg><h4>Drinking water</h4><p>The tap water may not be safe to drink, so bring drinking water for the whole stay.</p></li>
+      </ul>
+      <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12.2c2.7 0 5 2.3 5 4.7 0 1.7-1.2 2.7-2.6 2.7-1 0-1.5-.4-2.4-.4s-1.4.4-2.4.4C8.2 19.6 7 18.6 7 16.9c0-2.4 2.3-4.7 5-4.7ZM5.2 13.4c.9 0 1.6-.9 1.6-2s-.7-2-1.6-2-1.6.9-1.6 2 .7 2 1.6 2ZM9.2 9.2c.9 0 1.6-1 1.6-2.2s-.7-2.2-1.6-2.2S7.6 5.8 7.6 7s.7 2.2 1.6 2.2ZM14.8 9.2c.9 0 1.6-1 1.6-2.2s-.7-2.2-1.6-2.2-1.6 1-1.6 2.2.7 2.2 1.6 2.2ZM18.8 13.4c.9 0 1.6-.9 1.6-2s-.7-2-1.6-2-1.6.9-1.6 2 .7 2 1.6 2Z"/></svg><span><b>Bears live here.</b> Keep food and anything scented inside the cabin, and never leave food in the car overnight.</span></p>
+    </div>
   </div>
   <div class="actions section-cta"><a class="button primary" href="#request">Check dates</a></div>
 </section>
@@ -756,6 +761,6 @@ fbq('track', 'PageView');
   </div>
 </dialog>
 
-<script src="script.js?v=202612202"></script>
+<script src="script.js?v=202612203"></script>
 </body>
 </html>
