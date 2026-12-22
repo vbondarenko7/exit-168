@@ -515,7 +515,7 @@ addSled.addEventListener('click', () => {
   updateRequest();
 });
 
-// The − and + pairs: the group (rates card and form, one number) and the snowmobiles.
+// The − and + pairs: the group and the snowmobiles.
 const stepped = {
   guests: { field: form.elements.guests, min: 1, max: 15, count: guestCount },
   sleds: { field: sleds, get min() { return sledOnly() ? 1 : 0; }, max: 3, count: () => Number(sleds.value) },
@@ -524,7 +524,7 @@ const steppers = [...document.querySelectorAll('.offer-step')];
 function drawSteppers() {
   for (const step of steppers) {
     const { min, max, count } = stepped[step.dataset.for];
-    const untouched = step.dataset.for === 'guests' && !guestsGiven() && form.contains(step);
+    const untouched = step.dataset.for === 'guests' && !guestsGiven();
     step.querySelector('output').textContent = untouched ? t('up to 10', 'до 10') : count();
     step.querySelector('[data-step="-1"]').disabled = count() <= min;
     step.querySelector('[data-step="1"]').disabled = count() >= max;
@@ -771,29 +771,14 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.offer-card, #request-form, .band, #snowmobiles, .section-cta, #questions').forEach(el => cover.observe(el));
 }
 
-// ---- rates card: the three prices split by the group size; past 10 people the price is agreed separately ----
-const calc = document.querySelector('.offer-calc');
-if (calc) {
-  const money = x => {
-    const r = Math.round(x);
-    return (r === x ? '' : '≈') + '$' + String(r).replace(/\B(?=(\d{3})+$)/g, ru ? ' ' : ',');
-  };
-  const draw = () => {
-    const people = guestCount();
-    const over = bigGroup();
-    calc.querySelectorAll('.offer-per').forEach(el => { el.hidden = over; });
-    calc.querySelector('.offer-over').hidden = !over;
-    calc.querySelectorAll('[data-sum]').forEach(el => {
-      const m = money(el.dataset.sum / people);
-      el.textContent = el.hasAttribute('data-plus') ? m.replace('$', '+$') : m;
-    });
-    const size = guestsGiven() ? t(` for a group of ${people}`, ` на ${people} чел.`) : '';
-    const question = t(`Hi! Could you tell me about renting the cabin and sauna at Exit 168${size}?`, `Здравствуйте! Подскажите, пожалуйста, условия аренды дома с баней в Exit 168${size || '.'}`);
-    document.querySelector('.offer-card a[href^="https://wa.me/"]').href = waMessage(question);
-  };
-  form.elements.guests.addEventListener('input', draw);
-  draw();
-}
+// ---- rates card: the WhatsApp question carries the group size once the form has it ----
+const askRates = () => {
+  const size = guestsGiven() ? t(` for a group of ${guestCount()}`, ` на ${guestCount()} чел.`) : '';
+  const question = t(`Hi! Could you tell me about renting the cabin and sauna at Exit 168${size}?`, `Здравствуйте! Подскажите, пожалуйста, условия аренды дома с баней в Exit 168${size || '.'}`);
+  document.querySelector('.offer-card a[href^="https://wa.me/"]').href = waMessage(question);
+};
+form.elements.guests.addEventListener('input', askRates);
+askRates();
 
 function waMessage(message) {
   return `https://wa.me/${WA}?text=${encodeURIComponent(message)}`;
